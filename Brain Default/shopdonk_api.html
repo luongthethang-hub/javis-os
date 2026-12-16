@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e100f"><meta name="robots" content="noindex,nofollow">
+<title>Không gian API — ShopDonk</title><meta name="description" content="Quản lý Pool Accounts, Pool Startup, API key, lịch sử sử dụng và thanh toán tại ShopDonk."><meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."><meta name="agent:endpoint" content="https://shopdonk.com/.well-known/search?q={query}"><meta name="agent:method" content="GET"><meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"><link rel="canonical" href="https://shopdonk.com/api">
+<link rel="stylesheet" href="/shop/static/site.css?v=20261110-gsap2"><link rel="stylesheet" href="/shop/static/api-dashboard.css?v=20261115-improve1"><script defer src="/shop/static/vendor/gsap.min.js" type="fd67589ef443db8cc01a0cd5-text/javascript"></script><script defer src="/shop/static/i18n.js?v=20261124-v1" type="fd67589ef443db8cc01a0cd5-text/javascript"></script><script defer src="/shop/static/api-wallet.js?v=20261115-improve1" type="fd67589ef443db8cc01a0cd5-text/javascript"></script><script defer src="/shop/static/api-dashboard.js?v=20261126-gsap1" type="fd67589ef443db8cc01a0cd5-text/javascript"></script>
+<link rel="stylesheet" href="/shop/static/new-api-dashboard.css?v=20261126-full60"><link rel="stylesheet" href="/shop/static/api-pool.css?v=20261123-auto-setup1"><link rel="stylesheet" href="/shop/static/experience.css?v=20261126-gsap1"><script defer src="/shop/static/new-api-dashboard.js?v=20261127-readable1" type="fd67589ef443db8cc01a0cd5-text/javascript"></script><script defer src="/shop/static/experience.js?v=20261126-perf1" type="fd67589ef443db8cc01a0cd5-text/javascript"></script>
+<link rel="preload" href="/shop/static/fonts/space-grotesk-vi.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/shop/static/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+</head><body class="api-dashboard-page" data-experience-page="api" data-theme="dark"><a class="skip-link" href="#main-content">Đến nội dung chính</a>
+<header class="pool-topbar">
+  <div class="pool-topbar__inner">
+    <a class="pool-brand" href="/api" aria-label="ShopDonk API"><span class="pool-brand__mark">D.</span><span>shopdonk<small>API WORKSPACE</small></span></a>
+    <div class="pool-breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>API Console</strong></div>
+    <nav class="pool-topnav" aria-label="Điều hướng chính"><a href="/shop/">Gian hàng ↗</a><a href="/doc">Tài liệu API ↗</a><a href="/studio">Media Studio ↗</a></nav>
+    <div class="pool-topbar__tools">
+      <div class="lang-switch-wrap flex items-center bg-night-soft border border-night-border rounded-xl px-1.5 py-1 text-[11px] font-mono mr-1" title="Đổi ngôn ngữ / Switch Language">
+        <button type="button" class="lang-btn active px-1.5 py-0.5 rounded text-ivory hover:text-blush transition-colors" data-lang="vi" onclick="if (!window.__cfRLUnblockHandlers) return false; if(window.ShopI18N)ShopI18N.setLanguage('vi')" data-cf-modified-fd67589ef443db8cc01a0cd5-="">🇻🇳 VI</button>
+        <span class="text-muted/40 mx-0.5">|</span>
+        <button type="button" class="lang-btn px-1.5 py-0.5 rounded text-muted hover:text-ivory transition-colors" data-lang="en" onclick="if (!window.__cfRLUnblockHandlers) return false; if(window.ShopI18N)ShopI18N.setLanguage('en')" data-cf-modified-fd67589ef443db8cc01a0cd5-="">🇺🇸 EN</button>
+      </div>
+      <button type="button" id="api-theme-toggle" aria-label="Đổi giao diện sáng tối" aria-pressed="false">Giao diện</button><button type="button" id="api-logout" hidden>Đăng xuất</button></div>
+  </div>
+</header>
+<main id="main-content" class="api-shell pool-shell pool-workspace" tabindex="-1">
+  <aside class="api-rail pool-rail" aria-label="Điều hướng API">
+    <p class="pool-rail-caption">KHÔNG GIAN LÀM VIỆC</p>
+    <nav class="api-tabs" aria-label="Các mục quản lý" role="tablist">
+      <div class="pool-modes">
+        <button id="api-tab-keys" type="button" role="tab" aria-controls="api-panel-keys" aria-selected="true" tabindex="0"><span>Pool Accounts</span><small>AI API đa mô hình</small><span class="pool-mode-dot" aria-hidden="true"></span></button>
+        <button id="api-tab-overview" type="button" role="tab" aria-controls="api-panel-overview" aria-selected="false" tabindex="-1"><span>Pool Startup</span><small>Claude / GPT / Codex</small><span class="pool-mode-dot" aria-hidden="true"></span></button>
+        <a class="pool-mode-link" href="/studio"><span>Media Studio</span><small>Tạo hình ảnh &amp; video</small><span class="pool-mode-dot" aria-hidden="true"></span></a>
+      </div>
+      <div class="pool-startup">
+        <p class="pool-rail-caption">QUẢN LÝ STARTUP</p>
+        <button id="api-tab-usage" type="button" role="tab" aria-controls="api-panel-usage" aria-selected="false" tabindex="-1"><span>Lịch sử request</span></button>
+        <button id="api-tab-billing" type="button" role="tab" aria-controls="api-panel-billing" aria-selected="false" tabindex="-1"><span>Thanh toán Startup</span></button>
+        <button id="api-tab-lookup" type="button" role="tab" aria-controls="api-panel-lookup" aria-selected="false" tabindex="-1"><span>Tra cứu API key</span></button>
+      </div>
+    </nav>
+    <nav class="pool-view-tabs" aria-label="Mục Pool Accounts">
+      <p class="pool-rail-caption">POOL ACCOUNTS</p>
+      <button type="button" data-pool-view="overview" aria-pressed="true"><span class="pool-nav-icon" aria-hidden="true">◫</span>Tổng quan<span class="pool-nav-arrow" aria-hidden="true">↗</span></button>
+      <button type="button" data-pool-view="plans" aria-pressed="false" hidden style="display:none"><span class="pool-nav-icon" aria-hidden="true">◎</span>Gói chu kỳ</button>
+      <button type="button" data-pool-view="keys" aria-pressed="false"><span class="pool-nav-icon" aria-hidden="true">⌘</span>API keys</button>
+      <button type="button" data-pool-view="models" aria-pressed="false"><span class="pool-nav-icon" aria-hidden="true">◈</span>Model &amp; giá</button>
+      <button type="button" data-pool-view="usage" aria-pressed="false"><span class="pool-nav-icon" aria-hidden="true">◷</span>Lịch sử sử dụng</button>
+      <button type="button" data-pool-view="connect" aria-pressed="false"><span class="pool-nav-icon" aria-hidden="true">↗</span>Kết nối ứng dụng</button>
+    </nav>
+    <div class="api-rail__bottom"><span class="pool-help-mark" aria-hidden="true">?</span><strong>Cần hỗ trợ kết nối?</strong><p>Hướng dẫn thiết lập cho ứng dụng bạn đang dùng.</p><a href="https://shopdonk.com/doc#huongdannguoimoi">Mở Auto Setup <span aria-hidden="true">↗</span></a></div>
+    <a class="pool-rail-support" href="https://t.me/donk0503" target="_blank" rel="noopener noreferrer">Hỗ trợ ShopDonk <span aria-hidden="true">↗</span></a>
+  </aside>
+  <div class="api-main" id="api-dashboard" data-state="loading">
+    <div class="api-page-head" data-experience-reveal>
+      <div><span class="api-eyebrow">WORKSPACE / API</span><h1>Không gian API<span class="pool-title-dot">.</span></h1><p>Mọi kết nối. Một nơi quản lý.</p></div>
+      <div class="api-account"><div class="pool-account-identity"><span class="pool-avatar" aria-hidden="true">D</span><div><span>TÀI KHOẢN CỦA BẠN</span><strong id="api-account-name">Đang kiểm tra…</strong></div></div><div id="api-wallet-summary" class="api-account__wallet" hidden><span>Ví Shop</span><strong id="api-held">—</strong><button type="button" id="api-open-wallet" class="api-btn api-btn--quiet" hidden>Nạp ví +</button></div></div>
+    </div>
+    <p id="api-live-status" class="api-live" role="status" aria-live="polite"></p>
+<section id="api-panel-lookup" class="api-lookup" role="tabpanel" aria-labelledby="api-tab-lookup" hidden><div><h2 id="api-lookup-title">Tra cứu hạn mức API key</h2><p>Dùng được khi chưa đăng nhập. Key chỉ được gửi để tra cứu và không được lưu.</p></div><form id="api-lookup-form"><label for="api-lookup-key">API key</label><div class="api-lookup__controls"><input id="api-lookup-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập API key" required><button id="api-lookup-button" type="submit" class="api-btn api-btn--dark">Tra cứu</button></div></form><div id="api-lookup-result" class="api-lookup__result" role="status" aria-live="polite"></div></section>
+<section id="api-guest" class="api-state-card" hidden aria-labelledby="api-guest-title"><span class="api-eyebrow">BẮT ĐẦU</span><h2 id="api-guest-title">Đăng nhập để quản lý API</h2><p id="api-guest-message">Đăng nhập để quản lý API key và số dư.</p><form id="api-login-form" class="api-login-form" autocomplete="on"><label for="api-login-username">Tên đăng nhập</label><input id="api-login-username" name="username" autocomplete="username" required><label for="api-login-password">Mật khẩu</label><input id="api-login-password" name="password" type="password" autocomplete="current-password" required><button class="api-btn api-btn--primary" type="submit">Đăng nhập</button><p id="api-login-error" role="alert"></p></form><p class="api-auth-switch">Chưa có tài khoản? <button id="api-register-toggle" type="button" class="api-link-button">Tạo tài khoản ngay</button></p><form id="api-register-form" class="api-login-form" autocomplete="off" hidden><label for="api-register-username">Tên đăng nhập</label><input id="api-register-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" required><label for="api-register-password">Mật khẩu</label><input id="api-register-password" name="password" type="password" autocomplete="new-password" minlength="6" maxlength="128" required><label for="api-register-confirm">Xác nhận mật khẩu</label><input id="api-register-confirm" name="confirm_password" type="password" autocomplete="new-password" required><label for="api-register-full-name">Họ và tên <span>(không bắt buộc)</span></label><input id="api-register-full-name" name="full_name" autocomplete="name" maxlength="80"><button id="api-register-submit" class="api-btn api-btn--primary" type="submit">Tạo tài khoản</button><p id="api-register-error" role="alert"></p><p class="api-auth-switch">Đã có tài khoản? <button id="api-login-toggle" type="button" class="api-link-button">Đăng nhập</button></p></form></section>
+<section id="api-error" class="api-state-card" hidden aria-labelledby="api-error-title"><span class="api-eyebrow">TẠM GIÁN ĐOẠN</span><h2 id="api-error-title">Chưa tải được dashboard</h2><p id="api-error-message"></p><button id="api-retry" type="button" class="api-btn api-btn--primary">Thử tải lại</button></section>
+<div id="api-content" hidden><section id="api-panel-overview" role="tabpanel" aria-labelledby="api-tab-overview" hidden><div class="api-section-head"><div><span class="api-eyebrow">01 / POOL STARTUP</span><h2>Pool Startup (Claude &amp; GPT / Codex XP)</h2></div><a href="https://shopdonk.com/doc#huongdannguoimoi">Bắt đầu kết nối ↗</a></div><div id="api-metrics" class="api-metrics" aria-label="Số liệu kỳ hiện tại"><article class="api-metric api-metric--featured"><span id="api-credit-label">Credit khả dụng (USD)</span><strong id="api-credit">—</strong><small id="api-credit-note">Tiền dùng được cho yêu cầu API</small></article><article class="api-metric"><span>Credit còn lại (VND gốc)</span><strong id="api-credit-vnd">—</strong><small id="api-credit-vnd-note">Chưa có dữ liệu VND gốc đáng tin cậy.</small></article><article class="api-metric"><span id="api-spend-label">Đã chi trong kỳ (USD)</span><strong id="api-spend">—</strong><small id="api-spend-note">Chi phí đã quyết toán</small></article><article class="api-metric"><span>Yêu cầu / lỗi</span><strong><span id="api-requests">—</span> / <span id="api-failures">—</span></strong><small>Tỷ lệ lỗi: <span id="api-error-rate">—</span></small></article></div><div class="api-section-head"><div><span class="api-eyebrow">02 / NHÀ CUNG CẤP</span><h2>API keys cố định</h2></div></div><div id="api-low-credit-alerts" class="api-low-credit-list" aria-live="polite"></div><div class="api-providers"><article id="api-provider-claude" class="api-provider api-provider--claude" aria-label="Claude"><h3>Claude</h3><p>Đang tải…</p></article><article id="api-provider-openai" class="api-provider api-provider--openai" aria-label="GPT / Codex"><h3>GPT / Codex</h3><p>Đang tải…</p></article></div><div class="api-section-head"><div><span class="api-eyebrow">03 / GIAO DỊCH</span><h2>Đang xử lý</h2></div></div><div id="api-pending-list" class="api-pending-list"><p>Đang tải…</p></div></section>
+<section id="api-panel-keys" role="tabpanel" aria-labelledby="api-tab-keys">
+  <div class="pool-toolbar" data-experience-reveal><div><span class="pool-section-index">01</span><h2>Pool Accounts</h2><span class="pool-product-tag">AI API đa mô hình</span></div><div class="pool-toolbar__actions"><button id="new-api-refresh" class="api-btn api-btn--quiet" data-experience-hover type="button"><span aria-hidden="true">↻</span> Làm mới</button><button id="new-api-create" class="api-btn api-btn--primary" data-experience-hover type="button" disabled>+ Tạo API key</button></div></div>
+<button id="api-keys-overview" type="button" hidden aria-hidden="true"></button>
+<details id="new-api-dashboard" class="new-api pool-workspace" open>
+<summary style="display:none"></summary>
+<div class="new-api-body">
+<p id="new-api-status" role="status" aria-live="polite"></p>
+<section class="workspace-overview" data-pool-panel="overview" aria-labelledby="workspace-overview-title">
+<div class="workspace-overview__head"><h3 id="workspace-overview-title">Tổng quan tài khoản</h3><span>Số liệu theo tài khoản của bạn</span></div>
+<div class="new-api-metrics" data-experience-reveal aria-label="Số dư AI API bằng VND">
+<article class="new-api-featured pool-balance-card"><span class="pool-metric-icon" aria-hidden="true">↗</span><span id="new-api-available-label">Credit còn lại (VND)</span><strong id="new-api-available">Chưa xác nhận</strong><small id="new-api-available-note">Số dư khả dụng để gọi API</small></article>
+<article id="new-api-reserved-card" class="new-api-featured"><span class="pool-metric-icon" aria-hidden="true">◷</span><span id="new-api-reserved-label">Đang giữ chỗ (VND)</span><strong id="new-api-reserved">Chưa xác nhận</strong><small id="new-api-reserved-note">Tiền dành cho yêu cầu đang xử lý</small></article>
+<article class="new-api-featured"><span class="pool-metric-icon" aria-hidden="true">↗</span><span>Đã sử dụng (VND)</span><strong id="new-api-charged">Chưa xác nhận</strong><small>Chi phí thực tế đã sử dụng</small></article>
+<span id="new-api-credited" hidden></span>
+</div><p id="new-api-observed" class="new-api-note">Ghi nhận: chưa xác nhận</p>
+<div class="pool-hero">
+  <div class="pool-hero__action">
+    <div class="pool-card-heading" data-experience-reveal><span class="api-eyebrow">QUYỀN TRUY CẬP</span><span class="pool-card-number">01 / KEY</span></div>
+    <h3>API key của bạn</h3>
+    <p class="pool-key-empty">Tạo một key để bắt đầu kết nối với các model được cấp quyền.</p>
+    <div id="new-api-hero-key" class="pool-hero__key" hidden>
+      <div class="pool-key-meta"><strong id="new-api-hero-key-name">Key AI API</strong><span id="new-api-hero-key-status" class="pool-hero__key-status">Đang hoạt động</span></div>
+      <div class="pool-key-value"><code id="new-api-hero-key-mask">••••••••</code><button id="new-api-hero-key-view" class="api-btn api-btn--quiet" type="button">Xem key ↗</button></div>
+    </div>
+    <p class="pool-key-footnote">Key được che mặc định để bảo vệ tài khoản.</p>
+  </div>
+  <div class="pool-hero__copy">
+    <div class="pool-card-heading"><span class="api-eyebrow">BẮT ĐẦU KẾT NỐI</span><span class="pool-card-number">02 / SETUP</span></div>
+    <h3>Từ key đến ứng dụng<span>.</span></h3>
+    <p>Chọn model, sao chép cấu hình và đưa AI vào công việc của bạn.</p>
+    <div class="pool-connect-steps"><span>01 <strong>Chọn model</strong></span><span>02 <strong>Cấu hình app</strong></span><span>03 <strong>Sẵn sàng dùng</strong></span></div>
+    <a href="/apiaccounts" class="pool-setup-link">Cấu hình ứng dụng <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+<div id="new-api-plan-summary" class="new-api-plan-banner" aria-live="polite" hidden>
+  <div class="new-api-plan-banner__body">
+    <span class="api-eyebrow">GÓI CHU KỲ AI API</span>
+    <strong id="new-api-plan-summary-title">Trả theo lượt từ Ví Shop</strong>
+    <p id="new-api-plan-summary-copy">Kích hoạt Gói chu kỳ 30 ngày (tự hồi hạn mức mỗi 2 giờ / 5 giờ) để tối ưu chi phí coding hàng ngày. Dùng vượt chu kỳ tự chuyển sang Ví Shop.</p>
+  </div>
+  <button id="new-api-open-plans" class="api-btn api-btn--quiet" type="button">Xem gói chu kỳ ↗</button>
+</div>
+<section id="new-api-wallet-action" class="new-api-block" aria-labelledby="new-api-wallet-action-title">
+<div class="new-api-heading">
+<div><h3 id="new-api-wallet-action-title">Chuyển từ ví Shop sang số dư AI API</h3><p id="new-api-wallet-action-copy">Ví Shop vẫn dùng để mua hàng và các dịch vụ hiện có. AI API có số dư riêng; chỉ số tiền bạn xác nhận mới được chuyển, không tự động chuyển toàn bộ ví. Tiền đã chuyển dành riêng cho AI API.</p></div>
+<button id="new-api-topup-wallet" class="api-btn api-btn--quiet" type="button">Nạp ví Shop (VietQR)</button>
+</div>
+<form id="new-api-funding-form" class="new-api-form"><label for="new-api-amount">Số tiền muốn chuyển (VND)</label><input id="new-api-amount" type="number" min="10000" step="1" inputmode="numeric" required><button id="new-api-quote-button" class="api-btn api-btn--quiet" type="submit">Xem số tiền trước khi chuyển</button></form>
+<p id="new-api-quote" role="status" aria-live="polite">Chưa chuyển tiền. Xem số tiền rồi xác nhận.</p>
+<button id="new-api-commit" class="api-btn api-btn--primary" type="button" disabled>Xác nhận chuyển sang AI API</button>
+<div id="new-api-recovery" role="status" aria-live="polite"></div>
+<button id="new-api-recover" class="api-btn api-btn--quiet" type="button" hidden>Kiểm tra giao dịch đang xử lý</button>
+</section>
+</section>
+<section class="new-api-block workspace-panel" data-pool-panel="plans" aria-labelledby="new-api-plans-title" hidden>
+  <div class="new-api-heading">
+    <div><span class="api-eyebrow">GÓI CHU KỲ / ROLLING WINDOW</span><h3 id="new-api-plans-title">Gói chu kỳ AI API (30 ngày)</h3></div>
+    <small id="new-api-plans-status">Hoàn 100% trong 24 giờ nếu chưa dùng</small>
+  </div>
+  <p>Mỗi gói kéo dài 30 ngày và tự động hồi hạn mức theo chu kỳ 2 giờ hoặc 5 giờ. Khi dùng hết hạn mức của chu kỳ hiện tại, hệ thống tự động chuyển sang Ví Shop để không gián đoạn công việc. Bạn có thể hoàn 100% tiền về Ví Shop trong vòng 24 giờ đầu nếu gói chưa phát sinh lượt sử dụng nào.</p>
+  <div id="new-api-plan-active" class="new-api-plan-active" hidden></div>
+  <div id="new-api-plans-grid" class="new-api-plans-grid"></div>
+  <div class="new-api-plan-history-wrap">
+    <h4>Lịch sử đăng ký gói chu kỳ</h4>
+    <div class="new-api-table" role="region" aria-label="Lịch sử đăng ký gói chu kỳ" tabindex="0"><table><thead><tr><th>Gói</th><th>Trạng thái</th><th>Giá gói</th><th>Bắt đầu</th><th>Hết hạn / Hoàn tiền</th></tr></thead><tbody id="new-api-plan-history"></tbody></table></div>
+  </div>
+</section>
+<section class="new-api-block workspace-panel" data-pool-panel="keys" aria-labelledby="new-api-keys-title"><div class="new-api-heading"><div><span class="api-eyebrow">01 / KEY</span><h3 id="new-api-keys-title">API key</h3></div><small id="new-api-key-count">Đang tải…</small></div><p>Key được che mặc định. Chỉ hiển thị khi bấm Xem key và tự ẩn sau 30 giây.</p><div id="new-api-keys" class="new-api-keys"></div><button id="new-api-more-keys" class="api-btn api-btn--quiet" type="button" hidden>Tải thêm key</button></section>
+<section class="new-api-block" data-pool-panel="usage" aria-labelledby="new-api-usage-title"><h3 id="new-api-usage-title">Lịch sử sử dụng AI API</h3><p>Khoản giữ chỗ và khoản chờ đối soát chưa phải chi phí đã quyết toán. Request mới nhất hiển thị trước. Tải thêm để xem các request cũ hơn.</p><div class="new-api-table" role="region" aria-label="Lịch sử sử dụng AI API VND" tabindex="0"><table><thead><tr><th>Thời gian</th><th>Model</th><th>Trạng thái</th><th>Chi phí VND</th><th>Đơn vị sử dụng</th></tr></thead><tbody id="new-api-usage"></tbody></table></div><button id="new-api-more-usage" class="api-btn api-btn--quiet" type="button" hidden>Tải thêm lịch sử</button></section>
+<section class="new-api-block" data-pool-panel="models" aria-labelledby="new-api-models-title"><div class="new-api-heading"><h3 id="new-api-models-title">Model và giá tham khảo <small id="new-api-model-count">Đang tải…</small></h3></div><div class="pool-model-filters"><label>Tìm model<input id="new-api-model-search" type="search" placeholder="Tên model…" autocomplete="off"></label><label>Nhóm<select id="new-api-family-filter"><option value="ALL">Tất cả nhóm</option><option value="CLAUDE">CLAUDE</option><option value="GPT">GPT</option><option value="GEMINI">GEMINI</option><option value="GEMMA">GEMMA</option><option value="DEEPSEEK">DEEPSEEK</option><option value="GLM">GLM</option><option value="KIMI">KIMI</option><option value="QWEN">QWEN</option><option value="GROK">GROK</option><option value="IMAGE">IMAGE</option><option value="VIDEO">VIDEO</option><option value="AUDIO">AUDIO</option><option value="EMBEDDING">EMBEDDING</option><option value="KHÁC">KHÁC</option></select></label><label>Giao thức<select id="new-api-protocol-filter"><option value="ALL">Tất cả giao thức</option><option value="messages">Messages</option><option value="chat_completions">Chat Completions</option><option value="responses">Responses</option><option value="images_generations">Images Generations</option><option value="images_edits">Images Edits</option><option value="videos">Videos</option><option value="audio_speech">Audio Speech (TTS)</option><option value="audio_voices">Voice Clone</option><option value="audio_transcriptions">Audio STT</option><option value="embeddings">Embeddings</option></select></label><span id="new-api-model-count-label" role="status" aria-live="polite">Đang tải model…</span></div><div class="new-api-table" role="region" aria-label="Giá tham khảo và phí thực tế của model" tabindex="0"><table><thead><tr><th>Model</th><th>Giao thức</th><th>Giá tham khảo VND</th><th>Thông tin</th></tr></thead><tbody id="new-api-models"></tbody></table></div></section>
+<section class="new-api-block" data-pool-panel="connect" aria-labelledby="new-api-connect-title"><h3 id="new-api-connect-title">Kết nối AI API</h3><p>Base URL theo client: OpenAI-compatible (Codex, Cursor, Windsurf, Continue, Cline, Aider, SDK) dùng <code>https://api.shopdonk.com/v1</code>; Claude Code / Anthropic SDK và Claude Desktop tự thêm <code>/v1</code> nên chỉ dùng <code>https://api.shopdonk.com</code> — điền kèm <code>/v1</code> sẽ thành <code>/v1/v1/messages</code>. Thay <code>MODEL_DA_CHON</code> bằng model có hỗ trợ giao thức tương ứng trong bảng trên.</p>
+<div class="new-api-installers">
+  <h4>Cài nhanh 1 lệnh (an toàn, không truyền key qua URL)</h4>
+  <p>Chạy 1 lệnh trong terminal rồi nhập API key của bạn khi script nhắc ẩn (hoặc đặt sẵn biến môi trường <code>SHOPDONK_API_KEY</code>). Script tự sao lưu cấu hình cũ trước khi cập nhật.</p>
+  <div class="new-api-installers-grid">
+    <article class="new-api-installer-card">
+      <div class="new-api-installer-head"><strong>Claude Code · macOS / Linux</strong><button type="button" class="api-btn api-btn--quiet" data-copy-cmd="curl -fsSL https://api.shopdonk.com/claude-install.sh | bash">Sao chép</button></div>
+      <pre><code>curl -fsSL https://api.shopdonk.com/claude-install.sh | bash</code></pre>
+    </article>
+    <article class="new-api-installer-card">
+      <div class="new-api-installer-head"><strong>Claude Code · Windows PowerShell</strong><button type="button" class="api-btn api-btn--quiet" data-copy-cmd="irm https://api.shopdonk.com/claude-install.ps1 | iex">Sao chép</button></div>
+      <pre><code>irm https://api.shopdonk.com/claude-install.ps1 | iex</code></pre>
+    </article>
+    <article class="new-api-installer-card">
+      <div class="new-api-installer-head"><strong>OpenClaw · macOS / Linux</strong><button type="button" class="api-btn api-btn--quiet" data-copy-cmd="curl -fsSL https://api.shopdonk.com/openclaw-install.sh | bash">Sao chép</button></div>
+      <pre><code>curl -fsSL https://api.shopdonk.com/openclaw-install.sh | bash</code></pre>
+    </article>
+    <article class="new-api-installer-card">
+      <div class="new-api-installer-head"><strong>OpenClaw · Windows PowerShell</strong><button type="button" class="api-btn api-btn--quiet" data-copy-cmd="irm https://api.shopdonk.com/openclaw-install.ps1 | iex">Sao chép</button></div>
+      <pre><code>irm https://api.shopdonk.com/openclaw-install.ps1 | iex</code></pre>
+    </article>
+  </div>
+</div>
+<details><summary>Chat Completions</summary><pre><code>curl https://api.shopdonk.com/v1/chat/completions \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"MODEL_DA_CHON","messages":[{"role":"user","content":"Xin chào"}],"max_tokens":128}'</code></pre></details>
+<details><summary>Responses</summary><pre><code>curl https://api.shopdonk.com/v1/responses \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"MODEL_DA_CHON","input":"Xin chào","max_output_tokens":128}'</code></pre></details>
+<details><summary>Anthropic Messages</summary><pre><code>curl https://api.shopdonk.com/v1/messages \
+  -H 'x-api-key: YOUR_API_KEY' \
+  -H 'anthropic-version: 2023-06-01' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"MODEL_DA_CHON","messages":[{"role":"user","content":"Xin chào"}],"max_tokens":128}'</code></pre></details>
+<details><summary>Images Generations</summary><p>Dùng cùng key AI API và số dư VND. Chọn alias công khai có giao thức <code>images_generations</code> trong bảng giá. Giá tính theo yêu cầu, trong giới hạn số ảnh của model. Ví dụ này chỉ là hướng dẫn; khi tự gửi yêu cầu API, chi phí áp dụng theo bảng giá.</p><pre><code>curl -X POST https://api.shopdonk.com/v1/images/generations \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"MODEL_ANH_DA_CHON","prompt":"Một khu vườn dưới nắng sớm","n":1,"size":"1024x1024","response_format":"b64_json"}'</code></pre></details>
+<details><summary>Videos (Tạo clip &amp; thời lượng tuỳ chọn)</summary><p>Hỗ trợ độ phân giải <code>480p</code>, <code>720p</code>, <code>1080p</code> và thời lượng linh hoạt theo từng model (ví dụ <code>grok-imagine-video-1.5</code> hỗ trợ 1–15 giây). Sau khi nhận <code>id</code>, dùng <code>GET /v1/videos/{id}</code> rồi tải MP4 tại <code>GET /v1/videos/{id}/content</code>.</p><pre><code>curl -X POST https://api.shopdonk.com/v1/videos \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"grok-imagine-video-1.5","prompt":"Cảnh bình minh trên vịnh biển","seconds":"8","resolution":"720p"}'</code></pre></details>
+<details><summary>Audio Speech (TTS) &amp; Voice Cloning</summary><p>Chuyển văn bản thành âm thanh (12 model <code>tts-avevoice*</code> / <code>tts-eleven*</code>) hoặc tạo mẫu giọng riêng cô lập theo từng API key (trả mã <code>sdv_...</code>).</p><pre><code>curl -X POST https://api.shopdonk.com/v1/audio/speech \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"tts-avevoice","voice":"alloy","input":"Xin chào từ ShopDonk AI API","response_format":"mp3"}' \
+  --output output.mp3</code></pre></details>
+<details><summary>Audio Transcriptions (STT)</summary><p>Nhận diện giọng nói sang văn bản bằng <code>stt-avevoice</code> (multipart audio tối đa 25 MiB).</p><pre><code>curl -X POST https://api.shopdonk.com/v1/audio/transcriptions \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -F 'model=stt-avevoice' \
+  -F '<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e4828d8881d9a4978589948881ca8994d7">[email&#160;protected]</a>'</code></pre></details>
+<details><summary>Embeddings</summary><p>Tạo vector nhúng văn bản bằng <code>gpt-embedding-3-small</code>, <code>gpt-embedding-3-larged</code>, <code>gemini-embedding</code> hoặc <code>gemini-embedding-2</code>.</p><pre><code>curl -X POST https://api.shopdonk.com/v1/embeddings \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"gpt-embedding-3-small","input":"Tìm kiếm ngữ nghĩa với ShopDonk"}'</code></pre></details>
+</section>
+</div></details></section>
+<section id="api-panel-usage" role="tabpanel" aria-labelledby="api-tab-usage" hidden><div class="api-section-head"><div><span class="api-eyebrow">DỮ LIỆU SỬ DỤNG</span><h2>Mức sử dụng API key cố định</h2></div></div><div class="api-filters"><label>API key của bạn <select id="api-usage-key"></select></label><button id="api-refresh-usage" class="api-btn api-btn--primary" type="button">Làm mới mức sử dụng</button></div><div id="api-usage-low-credit" class="api-low-credit-list"></div><div id="api-owned-usage-result" class="api-lookup__result" role="status" aria-live="polite"></div><details id="api-local-history" class="api-history"><summary>Lịch sử yêu cầu tại ShopDonk</summary><p>Yêu cầu được ghi nhận tại ShopDonk theo khoảng ngày và model đã chọn.</p><div class="api-filters"><label>Từ ngày <input id="api-filter-start" type="date"></label><label>Đến ngày <input id="api-filter-end" type="date"></label><label>Model <input id="api-filter-model" type="text" maxlength="200" placeholder="Tất cả model"></label><button id="api-filter-submit" class="api-btn api-btn--primary" type="button">Áp dụng</button></div><p id="api-usage-empty" role="status"></p><div class="api-table-scroll" role="region" aria-label="Bảng yêu cầu API tại ShopDonk" tabindex="0"><table><thead><tr><th>Thời gian</th><th>Model</th><th>Trạng thái</th><th>Chi phí (USD)</th></tr></thead><tbody id="api-usage-table"></tbody></table></div><h3>Theo ngày & model</h3><div id="api-daily-list" class="api-daily-list"></div></details></section>
+<section id="api-panel-billing" role="tabpanel" aria-labelledby="api-tab-billing" hidden><div class="api-section-head"><div><span class="api-eyebrow">THANH TOÁN</span><h2>Lịch sử nạp credit</h2></div></div><p>Số VND thanh toán và credit USD theo báo giá của từng giao dịch. Credit dự kiến chưa được cộng vào key.</p><div class="api-filters"><label>API key <select id="api-billing-key"></select></label><button id="api-refresh-topups" class="api-btn api-btn--primary" type="button">Làm mới lịch sử nạp</button></div><p id="api-topups-status" role="status"></p><div class="api-table-scroll" role="region" aria-label="Lịch sử nạp credit USD" tabindex="0"><table><thead><tr><th>Thời gian</th><th>Giao dịch</th><th>VND thanh toán / dự kiến</th><th>USD gốc</th><th>USD khuyến mãi</th><th>Tổng credit USD</th><th>Trạng thái</th></tr></thead><tbody id="api-topup-history"></tbody></table></div><div class="api-history-pages"><button id="api-topups-prev" class="api-btn api-btn--quiet" type="button" disabled>Trang trước</button><span id="api-topups-page"></span><button id="api-topups-next" class="api-btn api-btn--quiet" type="button" disabled>Trang sau</button></div><details id="api-ledger-history" class="api-history"><summary>Sổ biến động credit tại ShopDonk</summary><p id="api-billing-scope">Khoản giữ chỗ và quyết toán là hai bước của cùng một yêu cầu. Cột biến động credit ghi số tiền thực tế cộng hoặc trừ.</p><button id="api-refresh-ledger" class="api-btn api-btn--quiet" type="button">Làm mới sổ giao dịch</button><p id="api-billing-empty" role="status"></p><div class="api-table-scroll" role="region" aria-label="Bảng giao dịch credit" tabindex="0"><table><thead><tr><th>Thời gian</th><th>Loại</th><th>Model</th><th>Biến động (USD)</th><th>Số dư sau (USD)</th><th>Trạng thái</th></tr></thead><tbody id="api-billing-table"></tbody></table></div></details></section></div></div></main>
+<dialog id="new-api-key-dialog" class="api-dialog new-api new-api-dialog" aria-labelledby="new-api-key-title"><div class="new-api-heading"><h2 id="new-api-key-title">Tạo API key cố định</h2><button id="new-api-key-close" type="button" aria-label="Đóng chỉnh sửa key">×</button></div><p id="new-api-key-policy">Key AI API cố định dùng số dư AI API đã xác nhận. Cấu hình giống Pool Startup: đổi mỗi key là dùng được; key nhận toàn bộ model native đang bật. Mặc định: hạn mức 1.000.000 VND, 120 yêu cầu/phút, 5 yêu cầu đồng thời.</p><form id="new-api-key-form" class="new-api-form"><label for="new-api-name">Tên key</label><input id="new-api-name" maxlength="80" required autocomplete="off" value="Key AI API cố định"><div style="display:none;"><input id="new-api-cap" type="number" step="0.01" inputmode="decimal" required><input id="new-api-rpm" type="number" step="1" required><input id="new-api-concurrency" type="number" step="1" required><input id="new-api-expiry" type="datetime-local"><fieldset><legend>Toàn bộ model native đang bật</legend><div id="new-api-model-options" class="new-api-model-options"></div></fieldset></div><div id="new-api-key-features" class="new-api-key-features" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:12px;margin:12px 0 16px;font-size:12px;line-height:1.6;color:var(--text-secondary,#a0a0a0);"><p style="margin:0 0 6px;"><strong style="color:#78d462;">✓ Cố định 1 key duy nhất</strong> cho tài khoản của bạn</p><p style="margin:0 0 6px;"><strong id="new-api-key-billing-note" style="color:#78d462;">✓ Chỉ dùng số dư AI API đã xác nhận (Không tự chuyển tiền từ ví Shop)</strong></p><p style="margin:0 0 6px;"><strong style="color:#78d462;">✓ Giới hạn sử dụng rõ ràng</strong> (Mặc định 120 yêu cầu/phút, 5 yêu cầu đồng thời)</p><p style="margin:0;"><strong style="color:#78d462;">✓ Dùng các model được cấp quyền</strong> (Claude, GPT, Gemini, DeepSeek, Grok, Kimi, v.v.)</p></div><button class="api-btn api-btn--primary" type="submit">Lưu key</button></form></dialog>
+<dialog id="new-api-secret-dialog" class="api-dialog new-api new-api-dialog" aria-labelledby="new-api-secret-title"><div class="new-api-heading"><h2 id="new-api-secret-title">Key AI API của bạn</h2><button id="new-api-secret-close" type="button" aria-label="Đóng và ẩn key">×</button></div><p>Giữ kín key. Key tự ẩn sau 30 giây, khi rời trang hoặc khi đăng xuất.</p><code id="new-api-secret" class="new-api-secret"></code><button id="new-api-secret-copy" class="api-btn api-btn--primary" type="button">Sao chép key</button></dialog>
+<dialog id="new-api-revoke-dialog" class="api-dialog new-api new-api-dialog" aria-labelledby="new-api-revoke-title"><h2 id="new-api-revoke-title">Đổi API key mới</h2><p id="new-api-revoke-name"></p><p>Key cũ chỉ bị thay thế khi giao dịch đổi key đã thành công. Quyền sử dụng, hạn mức, thời hạn và chi phí đã sử dụng được giữ nguyên. Nếu chưa nhận kết quả, kiểm tra lại thao tác thay vì tạo key khác.</p><div class="new-api-actions"><button id="new-api-revoke-cancel" class="api-btn api-btn--quiet" type="button">Giữ key cũ</button><button id="new-api-revoke-confirm" class="api-btn api-btn--primary" type="button">Xác nhận đổi key</button></div></dialog>
+<dialog id="new-api-plan-dialog" class="api-dialog new-api new-api-dialog" aria-labelledby="new-api-plan-dialog-title"><h2 id="new-api-plan-dialog-title">Xác nhận gói chu kỳ</h2><p id="new-api-plan-dialog-body"></p><div class="new-api-actions"><button id="new-api-plan-dialog-cancel" class="api-btn api-btn--quiet" type="button">Hủy</button><button id="new-api-plan-dialog-confirm" class="api-btn api-btn--primary" type="button">Xác nhận</button></div></dialog>
+<dialog id="api-wallet-dialog" class="api-dialog" aria-labelledby="api-wallet-title"><div class="api-dialog__head"><div><span class="api-eyebrow">VÍ TÀI KHOẢN</span><h2 id="api-wallet-title">Nạp ví</h2></div><button id="api-wallet-close" type="button" aria-label="Đóng nạp ví">×</button></div><div id="api-wallet-content"></div></dialog>
+<dialog id="api-topup-dialog" class="api-dialog" aria-labelledby="api-topup-title"><div class="api-dialog__head"><div><span class="api-eyebrow">BÁO GIÁ & THANH TOÁN</span><h2 id="api-topup-title">Nạp credit</h2></div><button id="api-close-topup" type="button" aria-label="Đóng">×</button></div><p>Nhập số tiền VND muốn nạp (tối thiểu 40.000đ). Credit API nhận được sẽ hiện từ báo giá, đã gồm khuyến mãi.</p><div class="api-topup-values"><div class="api-value-box"><label for="api-amount">Số tiền nạp (VND)</label><input id="api-amount" type="number" min="40000" step="1000" value="50000" inputmode="numeric" required><small>Số tiền thanh toán thực tế sẽ hiện trong báo giá.</small></div><div class="api-value-box api-value-box--credit"><span id="api-credit-preview-label">Credit API nhận được (USD)</span><output id="api-credit-preview" aria-labelledby="api-credit-preview-label" aria-live="polite">—</output><small>Gồm credit gốc và khuyến mãi theo báo giá.</small></div></div><button id="api-quote-button" class="api-btn api-btn--quiet api-quote-button" type="button">Xem báo giá</button><div id="api-topup-quote" class="api-quote-card">Nhập số VND để xem báo giá.</div><p id="api-wallet-balance" class="api-wallet-balance"></p><div class="api-payment-actions"><button id="api-pay-wallet" type="button" class="api-btn api-btn--primary" disabled>Thanh toán bằng ví</button><button id="api-pay-vietqr" type="button" class="api-btn api-btn--dark" disabled>Thanh toán VietQR</button></div><img id="api-payment-qr" hidden alt="Mã QR thanh toán VietQR" width="220" height="220"><div id="api-payment-state" class="api-payment-state" role="status" aria-live="polite"></div><div class="api-operation-actions"><button id="api-refresh-operation" type="button" class="api-btn api-btn--quiet" hidden>Kiểm tra trạng thái</button><button id="api-cancel-operation" type="button" class="api-btn api-btn--quiet" hidden>Hủy giao dịch</button><button id="api-new-checkout" type="button" class="api-btn api-btn--primary api-new-checkout" hidden>Thanh toán lại</button></div><p id="api-action-note" class="api-action-note" role="status"></p></dialog>
+<dialog id="api-reveal-dialog" class="api-dialog api-dialog--secret" aria-labelledby="api-reveal-title"><div class="api-dialog__head"><div><span class="api-eyebrow">CHỈ HIỂN THỊ CHO BẠN</span><h2 id="api-reveal-title">API key</h2></div><button id="api-hide-key" type="button" aria-label="Đóng và ẩn key">×</button></div><p>Giữ kín key này. Key sẽ được ẩn khi đóng hoặc đăng xuất.</p><code id="api-revealed-key" class="api-secret"></code><button id="api-copy-key" type="button" class="api-btn api-btn--primary">Sao chép key</button></dialog>
+<footer class="pool-footer"><span>© 2026 ShopDonk</span><span>API cho công việc của bạn.</span><a href="/dieu-khoan-su-dung/">Điều khoản sử dụng ↗</a></footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="fd67589ef443db8cc01a0cd5-|49" defer></script></body></html>
+
+

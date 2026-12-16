@@ -1,0 +1,46 @@
+{
+ "tasks": [
+  {
+   "id": "m_570b6fbf4c",
+   "kind": "task",
+   "title": "Khôi phục hai stash và bảo toàn tùy chỉnh Javis khi cập nhật",
+   "notes": "",
+   "date": "2026-11-23",
+   "time": "",
+   "end": "",
+   "repeat": null,
+   "project": "",
+   "tags": [],
+   "status": "done",
+   "done_at": 1795454200.0,
+   "done_dates": {},
+   "subs": [],
+   "remind": "",
+   "location": "",
+   "habit": null,
+   "created_at": 1795400909.003708,
+   "updated_at": 1795400909.003708,
+   "from_javis": true
+  }
+ ],
+ "projects": [],
+ "rev": 28,
+ "agenda_sent": "2026-12-16",
+ "clean": {
+  "days": {
+   "2026-11-23": "i",
+   "2026-11-24": "c",
+   "2026-11-25": "e",
+   "2026-11-26": "e",
+   "2026-11-27": "e",
+   "2026-11-28": "e",
+   "2026-11-29": "e",
+   "2026-11-30": "e",
+   "2026-12-01": "e",
+   "2026-12-02": "e",
+   "2026-12-03": "e",
+   "2026-12-04": "e",
+   "2026-12-05": "e"
+  }
+ }
+}

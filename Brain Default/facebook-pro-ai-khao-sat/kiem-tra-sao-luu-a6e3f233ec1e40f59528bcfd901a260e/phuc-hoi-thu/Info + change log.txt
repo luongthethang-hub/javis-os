@@ -1,0 +1,146 @@
+
+# AUTO TOOL FB v30.0 — TECHNICAL SPEC
+
+## 0. Đồng bộ phiên bản
+
+| File | Version | Ghi chú |
+|---|---|---|
+| `manifest.json` | `30.0` | Tên: `Auto Tool FB Pro v30` |
+| `content.js` header | `v30.0` | Đã bỏ nhãn v28/v29 lẫn lộn |
+| `background.js` | `v30.0` | |
+| Storage schema | `AutoLikeFB_RAG` v1 | Không đổi |
+
+---
+
+## I. Tech stack thực tế có trong v30
+
+### 1. Anti-checkpoint (giả lập hành vi người thật)
+
+| Cơ chế | Triển khai | Tham số thực tế |
+|---|---|---|
+| Smart Random delay | `3600 / max(hourTarget, likesLeft/hoursLeft) * random(0.8–1.2)`, min 5s | Adaptive theo giờ + % mục tiêu còn lại |
+| Human scroll | `smoothScrollBy` ease-in-out, thỉnh thoảng giật lùi 50–150px | duration 400–800ms |
+| Read time | `2000 + random(1000)` ms; +1000ms nếu video | 2–3s (không phải 5–12s như v13.1) |
+| Long break | `currentStreak >= streakTarget` với `streakTarget = 30–49` | Sleep `120–180s` (**2–3 phút**, không phải 5–15 phút) |
+| Schedule | 05:00 → 01:00 (hoặc config) | Sleep 60s nếu ngoài giờ |
+| Skip rate | `random*100 < config.skipRate` | **40%** ở v30 (v28: 60%; v13.1 claim: 80%) |
+| Daily limit | 800 default | Reset khi đổi ngày |
+| Hourly target | `dailyLimit/20`, tự adjust | |
+| User interaction yield | `isUserInteracting` cooldown 4s | Tránh tranh chấp chuột với user |
+
+### 2. DOM interaction
+
+- **CDP (Chrome DevTools Protocol)** qua `chrome.debugger` cho mọi click/gõ phím: `Input.dispatchMouseEvent` (mouseMoved → mousePressed → mouseReleased) và `Input.insertText` + `Input.dispatchKeyEvent` (Enter).
+- **Random position** trong element bounds (margin 5px, skip nếu kích thước <5px hoặc ngoài viewport).
+- **Reaction picker (v30 fix)**:
+  1. Dispatch JS `MouseEvent('mouseover')` + `mouseenter` lên likeBtn (React delegated listener bắt buộc).
+  2. CDP `mouseMoved` tới tọa độ.
+  3. Poll 15 lần × 200ms, tìm picker bằng 3 selector (`[role="button"][aria-label]`, `[aria-label]`, `div[role="dialog"] [aria-label]`).
+  4. Lọc picker theo kích thước 20–80px (loại nút Like chính).
+- **mainLikeBtn detection (v30 fix)**: loại ứng viên có ancestor `UL` hoặc `role="article"` (comment), bắt buộc visible ≥20×20px.
+- **Comment separation (v30 fix)**: ancestor walk thay `closest()` — `closest('div[role="article"]')` trả về chính comment khi lồng nhau, khiến filter gốc sai.
+- **Fiber extraction**: đọc `__reactFiber$*` để lấy `message.text`, `actor.id`, `is_sponsored`.
+- **Ad detection (v30 fix)**: bỏ check `\u2060` (false positive toàn feed); chỉ check label chính xác `"Được tài trợ"` / `"Sponsored"` trên node text cụ thể + Fiber `is_sponsored`.
+- **IntersectionObserver** với `rootMargin: "0px 0px 600px 0px"`, dedupe bằng `WeakSet`.
+- **Skip filters**: `skipAds`, `skipGroup`, `skipVideo`, `skipPhoto`, `onlyFriends`, `skipRate`.
+- **Text filters**: `hasVietnamese`, `isRestrictedContent` (chính trị/tôn giáo), `fastKeywordFilter` (bán hàng/tuyển dụng/sale).
+
+### 3. AI & RAG
+
+- **Round-robin 8 key**: Groq (4 key, model `llama3-8b-8192`) → Gemini (4 key, model `gemini-1.5-flash`).
+- **Điều kiện chuyển key**: Groq `429/401`, Gemini `429/401/403`. Lỗi mạng → catch, next key.
+- **Rate-limit cooldown**: cả 8 key fail → `aiRateLimited = true` 15 phút, AI trả mặc định `"Thích"`.
+- **analyzeReaction**: trả 1 trong `Thích | Yêu thích | Haha | Wow | Buồn | SKIP`.
+- **generateComment**: dùng `getContextForUser(authorId)` (IndexedDB RAG), inject history + `commentTone`, sau đó `saveContextForUser` tóm tắt 10 từ (giữ 3 bản ghi/author).
+- **Custom AI Prompt**: `config.customAiPrompt` được lưu trong storage **nhưng KHÔNG được đưa vào prompt** ở cả v28 và v30 (dead config). Muốn dùng thì phải sửa `analyzeReaction`/`generateComment`.
+
+### 4. Architecture & reliability
+
+- **MV3 service worker** (`background.js`) + **IndexedDB** `AutoLikeFB_RAG` store `UserContext` (keyPath `authorId`, mỗi record lưu `history[]` ≤3 + `lastInteract`).
+- **Content script cô lập** với **Shadow DOM `mode: 'closed'`** cho widget + panel (chống FB CSS/JS can thiệp).
+- **Bootstrap sync**: `chrome.storage.local.get` → merge vào `DEFAULT_CONFIG` → force ghi đè `apiKeyGemini`/`apiKeyGroq` từ `DEFAULT_CONFIG` (chống storage cũ ghi đè key hỏng).
+- **F5 tự động**: `totalScrolledPosts > 100` hoặc `scrollAttemptsWithoutLike > 25` (v30; v28: 80/15).
+- **Escape Theater Mode**: 10s interval, nếu URL khớp `photo|watch|reel|videos` → dispatch `keydown Escape`.
+- **Daily reset**: `lastDate !== today` → reset `dailyCount`/`dailyCommentCount`/`likesInCurrentHour`.
+- **safeSetStorage**: debounce 3s, guard `chrome.runtime.id`.
+- **Widget**: chỉ hiện khi `isRunning`, hiển thị `X Like | Y Cmt | status`.
+- **Panel**: 6 field editable (v30 — đã rút từ 9+ xuống): `smartRandom`, `dailyLimit`, `commentLimit`, `useAI`, `autoComment`, `commentTone`.
+
+---
+
+## II. Đối chiếu với tài liệu cũ (v13.1)
+
+| Tính năng (v13.1 claim) | v28 code | v30 code | Trạng thái |
+|---|---|---|---|
+| Gemini **chính** → Groq **dự phòng** | Groq **chính** → Gemini **dự phòng** | Giữ nguyên v28 | v13.1 sai thứ tự |
+| Custom API (OpenAI Standard) 3rd fallback | Không có | Không có | v13.1 claim ảo |
+| Remote Selectors từ JSON URL | `config.remoteSelectorUrl` khai báo nhưng **không fetch** | Giữ nguyên (dead) | v13.1 claim ảo |
+| Self-Diagnostic + bảng đỏ | `isBroken` khai báo, **không gán true** | Giữ nguyên (dead) | v13.1 claim ảo |
+| 3-layer click dispatch (`pointerover → mousemove → mousedown → mouseup → click`) | Chỉ CDP | Chỉ CDP + JS `mouseover/mouseenter` cho picker | v13.1 phóng đại |
+| Hidden tab detect trước khi F5 | Không có | Không có | v13.1 claim ảo |
+| Long break 5–15 phút sau 5–10 bài | `streakTarget` 30–49 bài, sleep 2–3 phút | Giữ nguyên | v13.1 sai tham số |
+| Skip rate 80% | `config.skipRate = 60` | `config.skipRate = 40` | v13.1 sai |
+| Custom AI Prompt (`config.customAiPrompt`) có tác dụng | Chỉ lưu storage, không dùng trong prompt | Giữ nguyên | v13.1 & v28 & v30 đều dead |
+| Ad detection quét `\u2060` | Có → false positive toàn feed | **Đã bỏ** | v30 fix |
+| Phân biệt Like post vs comment | `closest()` sai khi comment lồng | **Ancestor walk** | v30 fix |
+
+---
+
+## III. Change log
+
+### v28.0 → v30.0 (bản fix hiện tại)
+
+**Fixed:**
+1. `isAdPost` — bỏ check `innerHTML.includes('\u2060')` gây false positive → trước đó skip gần hết post khi `skipAds=true`.
+2. `getCommentsOfPost` — thay `closest('div[role="article"]') === post` (sai khi comment lồng) bằng ancestor walk kiểm tra top-level.
+3. `performReaction` — thêm JS `dispatchEvent('mouseover'/'mouseenter')` trước CDP hover (CDP đơn thuần không trigger React synthetic event) + mở rộng tìm picker từ 2 lên 3 selector + lọc kích thước 20–80px + re-query `mainLikeBtn` khi fallback (element detached sau React re-render).
+4. `getPostInfo` — `mainLikeBtn` loại ứng viên có ancestor `UL` hoặc `role="article"`, thêm check visible size.
+5. `mainTask` — bỏ `hideFacebookPost` khi gặp bài không phải tiếng Việt hoặc restricted. Thay bằng `continue` (skip). Trước đó hide làm feed teo dần → vòng lặp scroll vô tận không target mới (triệu chứng "chỉ like được 1 bài").
+6. `extractPostDataViaFiber` — giới hạn `depth < 15` cho `message.text` (tránh gom text từ quá nhiều cấp).
+7. `randomPosClick` — thêm guard `element.isConnected` và kích thước ≥5px, không chiếm margin >5px trong element.
+8. `F5 threshold` — tăng từ 80/15 lên 100/25 để feed kịp load.
+
+**Changed:**
+- `skipRate` 60 → 40 (like nhiều hơn, theo phản hồi).
+- `interactWithComments` probability `0.4` → `0.5`.
+- UI bỏ 9 field phụ: `startTime`, `endTime`, `skipAds`, `skipGroup`, `skipVideo`, `skipPhoto`, `onlyFriends`, `customAiPrompt`, `autoHideToxic`. Các field này **vẫn còn trong `DEFAULT_CONFIG`** và code xử lý, chỉ không hiển thị để giảm rối.
+- Bỏ nút "Mặc định" không hoạt động ở panel.
+- Xóa 4 dead code: `isToxicComment`, `selectors` object (inline hóa), `processedComments` WeakSet, `reloadTimeoutId`.
+- Chuẩn hóa `\\n` trong API key string (chỉ ảnh hưởng source, giá trị runtime như nhau).
+
+**Known issues còn tồn (không fix trong v30):**
+- `customAiPrompt`, `autoHideToxic`, `remoteSelectorUrl` vẫn là **dead config**.
+- `isBroken` vẫn không bao giờ được gán `true` (self-diagnostic không hoạt động).
+- Không có 3rd fallback API (OpenAI).
+- Không detect tab hidden trước khi F5.
+- Long break 2–3 phút có thể vẫn quá ngắn để tránh checkpoint nếu chạy 24/7.
+
+### v13.1 → v28.0 (theo source code, không phải theo doc v13.1)
+- Bổ sung 8-key dual round-robin (Groq + Gemini).
+- Bổ sung RAG IndexedDB (`UserContext`).
+- Bổ sung CDP physical input (thay vì `element.click()` DOM).
+- Bổ sung Shadow DOM `closed` cho UI.
+- Bổ sung `safeSetStorage` debounce.
+- Bổ sung `isUserInteracting` cooldown.
+
+### v1.0 → v13.1
+(Xem tài liệu cũ — các tính năng từ v1–v13 hầu hết vẫn còn trong v30 trừ các mục đã nêu ở mục II.)
+
+---
+
+## IV. TODO (nếu muốn nâng lên v31)
+
+| Ưu tiên | Việc | Lý do |
+|---|---|---|
+| Cao | Inject `customAiPrompt` vào prompt AI | Field đang dead |
+| Cao | Gán `isBroken = true` sau N lỗi liên tiếp + hiện overlay đỏ | Chống FB đổi UI |
+| Cao | Hidden tab detect trước F5 (`document.hidden`) | Tránh F5 khi tab bị thu nhỏ |
+| Trung bình | Fetch `remoteSelectorUrl` khi boot | Thích nghi selector linh hoạt |
+| Trung bình | Tăng long break lên 5–15 phút | Giảm rủi ro checkpoint |
+| Thấp | Thêm OpenAI Standard làm fallback 3 | Đa dạng nhà cung cấp |
+| Thấp | Refactor `hideFacebookPost` chỉ dùng cho `isRestrictedContent` | Tránh feed teo |
+| Thấp | Đưa 9 field phụ trở lại UI dưới dạng "Advanced" collapsible | Hiển thị đầy đủ |
+
+---
+
+**Kiểm chứng spec**: mọi dòng ở mục I đều có trace tương ứng trong code v30 (dán đè lần trước). Mục II liệt kê chính xác chỗ v13.1 doc sai — không phải bug của v30 mà là doc cũ vẽ ra tính năng chưa từng triển khai.

@@ -1,0 +1,23 @@
+{
+ "agent": {
+  "slug": "truong-nhom-facebook-pro-ai"
+ },
+ "judge": {},
+ "kind": "agent",
+ "lessons": [
+  {
+   "created_at": 1796528590.5012026,
+   "kind": "method",
+   "revoke_reason": "",
+   "revoked_at": null,
+   "revoked_by": "",
+   "scope": "dm",
+   "source": "self",
+   "status": "active",
+   "text": "Khi hệ thống báo đạt mục tiêu, phải đối chiếu bằng chứng thực tế với từng tiêu chí và sửa ngay thông báo nếu sản phẩm ghi chưa hoàn thành."
+  }
+ ],
+ "presentation": [],
+ "updated": "2026-12-06T03:43:35Z",
+ "version": 1
+}

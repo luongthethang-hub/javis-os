@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "skills": {
+  "javis-builder": {
+   "learned": [
+    {
+     "text": "Hãy dọn dẹp các skill cũ theo gợi ý của bạn cho là phù hợp",
+     "n": 1,
+     "at": 1796557551.0818594
+    }
+   ],
+   "shown": 3,
+   "used": 0
+  },
+  "security-audit": {
+   "learned": [],
+   "shown": 8,
+   "used": 0
+  },
+  "meta-cognition-kernel": {
+   "learned": [],
+   "shown": 1,
+   "used": 0
+  },
+  "data-query": {
+   "learned": [],
+   "shown": 3,
+   "used": 0
+  },
+  "van-hanh-ai-company-on-dinh": {
+   "learned": [],
+   "shown": 2,
+   "used": 0
+  },
+  "quy-trinh-nghiem-thu-bat-buoc": {
+   "learned": [],
+   "shown": 6,
+   "used": 0
+  },
+  "toan-tinh-toan-kiem-tra": {
+   "learned": [],
+   "shown": 7,
+   "used": 0
+  },
+  "intensive-ai-training": {
+   "learned": [],
+   "shown": 1,
+   "used": 0
+  },
+  "chuyen-viec-sang-app-desktop": {
+   "learned": [],
+   "shown": 1,
+   "used": 0
+  },
+  "video-animation-toolkit": {
+   "learned": [],
+   "shown": 2,
+   "used": 0
+  },
+  "cam-cot-song": {
+   "learned": [],
+   "shown": 2,
+   "used": 0
+  },
+  "dieu-phoi-doi-nhom": {
+   "learned": [],
+   "shown": 2,
+   "used": 0
+  },
+  "tach-phien-thong-minh": {
+   "learned": [],
+   "shown": 6,
+   "used": 0
+  },
+  "cam-triet-ly-su-menh": {
+   "learned": [],
+   "shown": 3,
+   "used": 0
+  },
+  "cam-tam-hon": {
+   "learned": [],
+   "shown": 1,
+   "used": 0
+  },
+  "intensive-agent-training": {
+   "learned": [],
+   "shown": 1,
+   "used": 0
+  },
+  "cam-tien-hoa": {
+   "learned": [],
+   "shown": 2,
+   "used": 0
+  },
+  "lint-wiki": {
+   "learned": [],
+   "shown": 1,
+   "used": 0
+  },
+  "gsap-scrolltrigger": {
+   "learned": [
+    {
+     "text": "OK, tiếp tục rà soát, tinh gọn và kiểm định các skill theo đề xuất đi.",
+     "n": 1,
+     "at": 1796557863.3398592
+    }
+   ],
+   "shown": 0,
+   "used": 0
+  },
+  "systematic-debugging": {
+   "learned": [],
+   "shown": 0,
+   "used": 0
+  },
+  "writing-skills": {
+   "learned": [],
+   "shown": 1,
+   "used": 0
+  }
+ }
+}

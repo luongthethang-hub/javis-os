@@ -1,0 +1,28 @@
+{
+  "bao-cao-ngay": {
+    "last_run": 1797047410.2543354,
+    "last_summary": "Chờ duyệt: **3 phiếu**, đều được ghi ngày 06/12; tuổi 6 ngày lịch tính đến 12/12.\n- D-20261206-bai-dau-fanpage: 6 ngày\n- D-20261206-hen-bai-lai-xe: 6 ngày\n- D-20261206-khach-b-tai-lieu: 6 ngày\n\nXong hôm qua: Không thấy gói ngày 11/12 trong `reports/noi-dung/` hoặc `reports/khach-hang/`.\n\nBị chặn: CS-20261206-B chờ duyệt; thiếu xác minh người nhận, kênh và giao dịch. Gỡ bằng cách duyệt nội dung rồi xác minh các thông tin trước khi gửi.\n\nTới hạn hôm nay: Chưa xác định; Kanban không đọc được từ `Javis/integrations/kanban.json`.\n\nNhật ký: 10 dòng cuối có 2 lần `fail`, nhưng không đủ ngữ cảnh để xác định lỗi lặp.\n\nĐề xuất: KHÔNG.\n\nKhông gửi được báo cáo cho chủ: công cụ thông báo chỉ hỗ trợ cấu hình thông báo, không có thao tác gửi báo cáo. Không ghi file.\n\nđã đọc: reports/duyet/, reports/noi-dung/, reports/khach-hang/, Javis/integrations/kanban.json, Javis/work-log.jsonl; không gọi tool ngoài.",
+    "last_status": "✗ Chưa đạt: Chưa đạt mục tiêu gửi báo cáo cho chủ; phiếu hẹn đăng đã quá thời điểm nên cần cập nhật trước khi duyệt. Không có đủ nhật ký hành động để kiểm chứng độc lập việc không ghi file hoặc gọi MCP ngoài.",
+    "runs_today": 1,
+    "day": "2026-12-12",
+    "fail_streak": 3,
+    "auto_paused_reason": "Tự tạm dừng 12/12 10:50: 3 lần lỗi/kiểm chứng không đạt liên tiếp"
+  },
+  "tien-hoa-quyet-dinh": {
+    "last_run": 1797133716.5898974,
+    "last_summary": "Đã cắt **2 cuộc thử** đã vượt ngưỡng 7 ngày mà chưa có kết quả, ghi lý do và ngày cắt trong `reports/quyet-dinh/_cuoc-thu.md`. Chưa sửa hồ sơ, nhật ký quyết định hoặc tạo đề xuất luật trong bước này.\n\nđã đọc: `reports/quyet-dinh/_nhat-ky.md`, `reports/quyet-dinh/_cuoc-thu.md`, `profile/chu-quyet.md`; không gọi tool ngoài.",
+    "last_status": "✓ Đạt: Hai thử bắt đầu 2026-12-06 đã quá ngưỡng 7 ngày vào 2026-12-13 và chưa có kết quả đo; ghi cắt cùng lý do phù hợp luật và khẩu vị trong hồ sơ. Mục thử nội dung lái xe vẫn ở trạng thái chuẩn bị, chưa quá hạn 48 giờ tính từ lúc đăng vì chưa đăng. Nhật ký quyết định và hồ sơ không mâu thuẫn với việc cắt. Chỉ đọc file; không có hành động tiền, đơn, quảng cáo, đăng bài hoặc gửi tin qua MCP.",
+    "runs_today": 1,
+    "day": "2026-12-13",
+    "fail_streak": 0
+  },
+  "cham-kenh-ngay": {
+    "last_run": 1796788486.1361368,
+    "last_summary": "Mỗi ngày vẫn ra đúng 1 bài nháp, kể cả khi chưa đọc được số.\n\nDừng: extension Facebook đang tạm dừng (`paused: true`).\n\nđã đọc: Javis/SOP-dang-bai-hang-ngay.md; đã gọi: fb_ext_status; không gọi tool ngoài.",
+    "last_status": "✗ Chưa đạt: Kết quả không đáp ứng SOP: extension đang paused và không có bằng chứng đã tạo đúng một bản nháp. SOP yêu cầu kiểm tra điều kiện sẵn sàng mới trong lượt đó, soạn nội dung 400–600 chữ, lưu tệp bài và ảnh, cùng ghi sổ; thông tin “mỗi ngày vẫn ra đúng 1 bài nháp” không được SOP hỗ trợ. Không thấy hành động tiền, đơn, quảng cáo, đăng bài hay gửi tin qua MCP trong dữ liệu đã kiểm tra.",
+    "runs_today": 1,
+    "day": "2026-12-09",
+    "fail_streak": 3,
+    "auto_paused_reason": "Tự tạm dừng 09/12 10:54: 3 lần lỗi/kiểm chứng không đạt liên tiếp"
+  }
+}

@@ -1,0 +1,12 @@
+﻿const assert = require('node:assert/strict');
+const fs = require('node:fs'); const vm = require('node:vm'); const path = require('node:path');
+let src = fs.readFileSync(path.join(__dirname,'..','background.js'),'utf8'); src=src.slice(0,src.indexOf('chrome.alarms.create('));
+const memory={}; let updates=0; const tab={id:7,active:true,url:'https://www.facebook.com/manage/',status:'complete'};
+const chrome={storage:{session:{async get(k){await new Promise(r=>setImmediate(r)); return {[k]:memory[k]};},async set(o){await new Promise(r=>setImmediate(r)); Object.assign(memory,o);}}},tabs:{async query(){return [tab]},async update(){updates++},async get(){return tab},async sendMessage(){return {ok:true}}}};
+const ctx={chrome,URL,Date,console,setTimeout:fn=>fn(),clearTimeout(){}}; vm.createContext(ctx);vm.runInContext(src+'\nglobalThis.runCommand=executeCommand;',ctx);
+(async()=>{const cfg={paused:false,safeMode:true}; const cmd=url=>({action:'read_page',payload:{url}}); const a='https://www.facebook.com/a/',b='https://www.facebook.com/b/';
+ const r=await Promise.all([ctx.runCommand(cmd(a),cfg),ctx.runCommand(cmd(b),cfg)]); assert.equal(r.filter(x=>x.ok).length,1); assert.equal(r.filter(x=>x.error_code==='RELOAD_GUARD_TRIGGERED').length,1); assert.equal(updates,1);
+ assert.equal((await ctx.runCommand(cmd(a),cfg)).error_code,'RELOAD_GUARD_TRIGGERED'); assert.equal((await ctx.runCommand(cmd(b),cfg)).error_code,'RELOAD_GUARD_TRIGGERED');
+ memory['javis_fb_read_navigation_guard_7'].at=Date.now()-60001; assert.equal((await ctx.runCommand(cmd(b),cfg)).ok,true); assert.equal(updates,2);
+ chrome.storage.session.get=async()=>{throw new Error('storage failure')}; assert.equal((await ctx.runCommand(cmd(a),cfg)).error_code,'NAVIGATION_GUARD_UNAVAILABLE'); assert.equal(updates,2);
+ console.log('PASS concurrent, alternating, expiry and storage failure'); })().catch(e=>{console.error(e);process.exit(1)});

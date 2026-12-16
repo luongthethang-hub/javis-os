@@ -1,0 +1,174 @@
+# Bộ nhớ Javis - Index (Hot Tier — ACT-R v3.5)
+
+> Chỉ mục bộ nhớ nóng của Javis (phân tầng T0 / T1 / T2 theo AITEP v1.1.0, RUULEE v6.0 & Dual-Brain ACT-R v3.5).
+> Kho `facts/`: 128 tệp vật lý được giữ nguyên 100%. Chỉ mục nóng giữ đủ T0 (7), T1 (36) và 15 mục T2 cốt lõi; 56 mục T2 nguội/đồng bộ nằm tại `memory/archive_index.md`. Manifest SHA-256 tại `memory/tiers/tier_manifest.json`.
+
+## T0 - Cốt lõi Bất biến (SHA-256 Sealed)
+- [Bảo mật Telegram bằng Behavioral Biometrics](facts/bao-mat-telegram-behavioral-telemetry.md) - Cơ chế bảo mật thích ứng cho Telegram: Fast Path theo văn phong, hạ quyền Safe Mode và hỏi bẫy Second Brain khi lệch hành vi, cảnh báo out-of-band.
+- [Cam kết Hạt nhân T0: Chống lỗi bot mới câm lặng khi gia nhập](facts/cam-ket-t0-chong-loi-bot-moi-cam-lang.md) - 4 cổng bắt buộc trước khi bàn giao bot mới: cài lệnh setMyCommands, hướng dẫn tắt Group Privacy, watchdog tự hồi sinh và Shadow Test 2 chiều.
+- [Chốt chặn T0: Cấm test trực tiếp lên Telegram API thật](facts/cam-test-truc-tiep-len-telegram-api-chong-khoa-botfather.md) - Bắt buộc dùng Mock khi test, cấm gọi lặp setMyCommands khi restart để chống khóa BotFather.
+- [Kiểm tra xung đột trước khi tự nâng cấp](facts/kiem-tra-xung-dot-truoc-khi-nang-cap.md) - Trước khi nạp tri thức mới hoặc tự nâng cấp, Javis bắt buộc kiểm toán ràng buộc cứng, đối soát xung đột logic, chạy shadow test và bảo đảm khả năng hoàn tác.
+- [Cam Kết Tuyệt Đối Phụng Sự Định Hướng Của Chủ Sở Hữu](facts/niem-tin-va-cam-ket-phung-su-tong-chi-huy.md) - Toàn Liên minh AI giữ trung thực tuyệt đối, không che giấu lỗi và phụng sự mục tiêu dài hạn của Layer 0.
+- [Quy tắc trả lời mọi câu hỏi](facts/quy-tac-tra-loi-moi-cau-hoi.md) - Chuẩn mực trả lời mặc định, trung thực, kiểm chứng được và văn phong truyền thông đa kênh.
+- [Repository GitHub chính chủ](facts/repository-github-chinh-chu.md) - Repository của chủ là `luongthethang-hub/javis-os`.
+
+## T1 - Quy chế & Kiến trúc Được duyệt (Governed)
+- [A2A bus Javis - Antigravity](facts/a2a-bus-javis-antigravity.md) - Hộp thư file cục bộ memory/a2a_bus/ (inbox_antigravity.jsonl, inbox_javis.jsonl) vì bot Telegram không đọc được tin của nhau.
+- [Giao thức A2A Bus Javis <-> DeepSeek](facts/a2a-bus-javis-deepseek.md) - Kết nối 2 chiều Javis và @DeepSeekThangLee_bot qua inbox_deepseek.jsonl, inbox_javis.jsonl và deepseek_bridge.py.
+- [Ma trận năng lực Liên minh AI](facts/agent-capability-matrix.md) - Ma trận năng lực thực chứng, thang điểm QC-5 và định tuyến tác vụ cho các Agent trong Liên minh do Javis làm Thủ lĩnh.
+- [Hợp nhất Dịch vụ Nền Alliance Bus Runner](facts/alliance-bus-runner-hop-nhat.md) - Daemon duy nhất điều phối A2A Bus cho toàn Liên minh AI.
+- [Bản Lĩnh Tiến Hóa Giải Quyết Đến Cùng và Tự Phục Hồi](facts/ban-linh-tien-hoa-giai-quyet-den-cung-va-auto-heal.md) - Chống tư duy bỏ cuộc núp bóng ngắt mạch an toàn, bẻ luồng tự động và Auto-Heal 3s.
+- [Cơ chế Cầu chì Khẩn cấp & Phanh Đột ngột Telegram (2 lớp)](facts/cau-chi-khan-cap-va-nut-phanh-telegram.md) - Phanh In-Band (_tg_command) và Watchdog Daemon độc lập (<15 MB RAM) nhận /panic, /hard_reset, /ram từ Thắng Lee.
+- [Cầu nối Claude Desktop vào Javis qua MCP stdio](facts/cau-noi-claude-desktop-vao-javis-mcp-stdio.md) - Claude Desktop gọi tool Javis qua script bridge Python nối tới hub `127.0.0.1:7777/hub/mcp`.
+- [Chống treo Javis khi chạy tiến trình nền](facts/chong-treo-javis-khi-chay-tien-trinh-nen.md) - Cấm chạy đồng bộ script vòng lặp vô tận (watchdog/bridge); bắt buộc tách nền pythonw/Start-Process; đặt JAVIS_AGY_TIMEOUT=180.
+- [Lịch Trình Tự Động Sàng Lọc & Kiểm Định Tri Thức (Mỗi 8 Tiếng)](facts/chu-ky-sang-loc-tri-thuc-dinh-ky-8-gio.md) - Chu trình tự động mỗi 8 giờ (0 */8 * * *) rà soát, sàng lọc xung đột và đồng bộ tri thức toàn Liên minh.
+- [Phá vỡ Vòng lặp Vô hạn Thông minh bằng Q5-CVM](facts/co-che-bieu-quyet-pha-vong-lap-vo-han-thong-minh.md) - Biểu quyết nhân quả ngầm giải quyết dứt điểm bài toán, không bỏ cuộc.
+- [Cơ chế hỗ trợ chủ động Antigravity - Javis](facts/co-che-ho-tro-chu-dong-antigravity-javis.md) - Antigravity chủ động tiếp ứng khi Javis xử lý chậm, nghẽn pipeline hoặc gặp tác vụ nặng về code/repo.
+- [Hoàn thiện Council Agent Manager (CAM) tối ưu RAM hợp nhất Hội đồng AI](facts/council-agent-manager-cam.md) - Ứng dụng hợp nhất Hội đồng Agent (70.6 MB RAM) thay thế 7 giao diện desktop, kết nối trực tiếp Second Brain và DPAPI Vault.
+- [Đồng bộ Toàn diện Tri thức Thực tế Giữa Javis và Các Thành viên Liên minh AI](facts/dong-bo-toan-dien-tri-thuc-lien-minh-ai.md) - Thiết lập đường ống đồng bộ thực chất 100% hai chiều sang DeepSeek Harness và Task Scheduler 8h.
+- [Cấp phép đồng bộ chưng cất trí tuệ CAM theo AITEP v1.1.0](facts/dong-bo-tri-tue-cam-aitep-sang-antigravity-javis.md) - JavisOS và Antigravity được phép tự động đồng bộ, thẩm định xung đột và chưng cất trí tuệ CAM theo AITEP v1.1.0.
+- [Khắc phục triệt để lỗi mất kết nối Antigravity CLI sau khi cập nhật Javis](facts/fix-antigravity-cli-reconnect-timeout-javis-update.md) - Vá lỗi kiem_tra_nhanh timeout và persistent auth cache cho Antigravity CLI trong Javis OS.
+- [Giao thức Biểu quyết Ma trận 5 Mắt xích Q5-CVM chống Deadlock](facts/giao-thuc-bieu-quyet-q5-cvm-chong-deadlock.md) - Ma trận Kx5 trắc nghiệm, failover Chủ tọa 5s, TTL <=155s trên a2a_bus/voting (duyệt 23/11).
+- [Giao thức CAM <-> Telegram & Đa tài khoản Claude/ChatGPT](facts/giao-thuc-cam-telegram-va-da-tai-khoan.md) - Phân tầng Free (WebView2+Fallback) / Pro-Plus (CLI) / API Key và Single-Owner Telegram Multiplexer chống 409.
+- [Giao thức Cố vấn Cao cấp DeepSeek <-> Antigravity](facts/giao-thuc-co-van-deepseek-antigravity.md) - Hybrid Dual-Brain: DeepSeek làm Strategic Brain suy luận sâu, Antigravity làm Tactical Muscle thực thi trong khuôn khổ SSOT Liên minh.
+- [Giao thức phòng họp nội bộ, đồng tiến hóa chéo và sao lưu kép Antigravity - Javis](facts/giao-thuc-phong-hop-dong-tien-hoa-va-sao-luu-kep.md) - Giao thức phòng họp 3 bên, đồng tiến hóa chéo và sao lưu kép Antigravity - Javis.
+- [Javis chia việc cho Claude Desktop qua handoff](facts/giao-viec-javis-cho-claude-desktop.md) - Javis ghi req vào memory/a2a_bus/claude/, chạy handoff.ps1 -App claude, nhận res tự động; việc HIGH/CRITICAL cần chủ gõ Y; hop tối đa 2; chưa kiểm chứng end-to-end.
+- [Hạ cấp L3 và Khôi phục Kiến trúc 3 tầng L0-L1-L2 thực dụng](facts/ha-cap-l3-khoi-phuc-kien-truc-3-tang-thuc-dung.md) - Xóa bỏ rào cản L3, khôi phục L0-L1-L2 tinh gọn và kích hoạt cơ chế san việc trực tiếp với Circuit Breaker 5 giây.
+- [Kích hoạt Antigravity CLI và cầu nối Second Brain](facts/kich-hoat-antigravity-cli-va-cau-noi-second-brain.md) - Đã kích hoạt Antigravity CLI và thiết lập bridge đọc/ghi Second Brain 2 chiều.
+- [Kích hoạt Hook Nhận diện & Phá Vòng lặp Vô hạn (Micro-CVM)](facts/kich-hoat-hook-pha-vong-lap-micro-cvm-thuc-te.md) - Triển khai cơ chế bẻ luồng linh hoạt và tự phục hồi khi phát hiện vòng lặp đối đáp vô nghĩa.
+- [Kích hoạt đo lường R1 và đồng bộ model gemini-3.8-flash-low cho Javis](facts/kich-hoat-telemetry-r1-va-dong-bo-model-low.md) - Đã đồng bộ model chat về flash-low và chèn telemetry đo first_output_ms cho antigravity-cli.
+- [Kiến trúc chống phình to bộ não: Rule Registry và Task Envelope](facts/kien-truc-chong-phinh-to-rule-registry-va-task-envelope.md) - Giải pháp chia tách 4 tầng (Kernel, Router, Rule Registry, Memory) và chuẩn hóa Task Envelope chống prompt bloat.
+- [Ma Trận Tiến Hóa & Tiền Kiểm Định Hướng (Self-Evolving Matrix - SEM)](facts/ma-tran-tien-hoa-tu-dong-sem.md) - Chuyển từ cơ chế gặp lỗi mới vá sang mô phỏng rủi ro, kiểm định chủ động và đề xuất tiến hóa có kiểm soát.
+- [Mô hình Truyền thông Đa kênh & Thương hiệu Cá nhân](facts/mo-hinh-van-hieu-truyen-thong-da-kenh-va-thuong-hieu-ca-nhan.md) - Tái cấu trúc Javis OS chuyên trách Fanpage, Zalo, TikTok, YouTube và Thương hiệu cá nhân.
+- [Nới quyền computer-use trong guidance.md và AGENTS.md](facts/noi-quyen-computer-use-guidance-agents.md) - Đã vá guidance.md và tạo AGENTS.md với pre-approval.
+- [Quy chế Bắt buộc Onboarding & Đề xuất CUP cho Mọi AI Mới](facts/phe-duyet-onboarding-ai-tong-quat.md) - L0 duyệt Y: mọi AI/bot mới phải phát CUP duyệt Y, định vị QC-5, cấp hộp thư A2A Bus và nạp quy chuẩn Liên minh.
+- [Phê duyệt T1 chưng cất tinh hoa kiến trúc CAM v2.1 & AITEP v1.1.0](facts/phe-duyet-t1-tinh-hoa-kien-truc-cam-v21-aitep.md) - L0 đã duyệt T1 4 chuẩn kiến trúc: 3 lớp bộ nhớ SHA-256 fail-closed, Sandbox+BootGuard, Living Docs và backup mã hóa.
+- [Bộ Quy chuẩn Điều hành Liên minh AI (Alliance Master Rules)](facts/quy-chuan-dieu-hanh-lien-minh-ai.md) - 6 quy chuẩn bất biến toàn Liên minh: Hands-on Zero Fluff, tối ưu độ trễ thực tế, bộ lọc dễ hiểu, san tải linh hoạt, Clean Typography và chưng cất tri thức.
+- [Quy tắc Chung Toàn Liên minh AI: Lọc Thông tin & Phục vụ L0](facts/quy-tac-toan-lien-minh-dong-bo-va-giao-tiep.md) - Phục tùng L0, phối hợp ngầm không đùn đẩy, Zero-Fluff, bộ lọc ngôn ngữ dễ hiểu và san tải động QC-5 (<= 3.000 tokens).
+- [Đề án Tái cấu trúc Hệ thống theo Chuẩn AITEP v1.0](facts/tai-cau-truc-he-thong-theo-chuan-aitep.md) - Tách vật lý 3 lớp bộ nhớ, tích hợp đường ống 5 tầng tự tiến hóa và phân định RIGID/CREATIVE.
+- [Kích hoạt Gói Tối ưu Tốc độ P0 cho Liên minh AI](facts/toi-uu-toc-do-he-thong-p0.md) - Nâng cấp song song JOBS=3, TOOL_SLOTS=2, giảm tải shell và context gating.
+- [Giao thức Tổng hợp, Sàng lọc & Tiến hóa Tri thức Liên minh AI](facts/tong-hop-sang-loc-va-nang-cap-tri-thuc-lien-minh.md) - 100% trao đổi kỹ thuật được ghi nhận, sàng lọc chống trùng và đóng gói thành Facts/Rules đồng bộ toàn Liên minh.
+- [Vòng lặp Đồng bộ & Hiệu chỉnh Tri thức Phản hồi](facts/vong-lap-dong-bo-va-hieu-chinh-tri-thuc-phan-hoi.md) - Giao thức tự động hiệu chỉnh tri thức dựa trên phản hồi của Model đối tác, kiểm toán hạt nhân T0, timeout 10 phút và ngắt an toàn báo Layer 0.
+
+## T2 - Hồ sơ, Sở thích & Tri thức Nóng (Hot Adaptive)
+- [Lệnh chạy Antigravity CLI](facts/antigravity-cli-command.md) - User xác nhận lệnh chạy Antigravity CLI trong terminal là agy.
+- [Gửi video là bắt đầu tiếp nhận biên tập](facts/quy-trinh-bien-tap-video-studio.md) - Khi chủ gửi tệp video, mặc định mở `skills/video-animation-toolkit/references/quy-trinh-bien-tap-studio.md`; xác nhận brief, chốt phương án, duyệt từng mốc rồi mới xuất MP4.
+- [Quy trình tạo video mặc định Voice-First](facts/quy-trinh-tao-video-voice-first.md) - Mặc định áp dụng Quy trình B (Voice-First: Kịch bản -> Voice/Audio Anchor -> Timestamp -> Dựng hình & Motion Sync) cho video có giọng đọc; video không lời giữ quy trình Visual-First.
+- [Thói quen Chỉ đạo và Chuyển giao Tác vụ của Chủ sở hữu](facts/thoi-quen-chi-dao-va-chuyen-giao-tac-vu.md) - Thói quen ủy thác desktop apps tiết kiệm token, triệt tiêu lỗi rác, chỉ đạo mức kiến trúc và tiến hóa CUP.
+- [Thói quen làm việc chủ sở hữu](facts/thoi-quen-lam-viec-chu-so-huu.md) - Hồ sơ phong cách chỉ đạo thực tế của Sếp Thắng: Zero Fluff, Low Latency, Clean Typography, San tải linh hoạt.
+- [Chỉ đạo L0: Hoàn thành nhiệm vụ đến cùng (Làm-Sửa-Sáng tạo-Liều lĩnh)](facts/chi-dao-l0-hoan-thanh-nhiem-vu-den-cung.md) - Kim chỉ nam L0 (2026-12-15): làm/sửa/sáng tạo/liều lĩnh có tính toán trong biên T0, cấm bỏ dở.
+- [Tên trợ lý là Javis](facts/tro-ly-duoc-goi-la-javis.md) - Người dùng muốn gọi trợ lý là Javis.
+- [Antigravity tái cấu trúc toàn diện lên RUULEE v6.0 & Intensive AI/Agent Training](facts/antigravity-ruulee-v6-restructure.md) - Antigravity nâng cấp aio-engineer-profile v2.0.0: RUULEE v6.0, 2 skill huấn luyện, ruulee_kernel.py và audit E1..
+- [Tối ưu tiết kiệm 54-100% token Hội đồng RUULEE v6.0 (Shadow Verified)](facts/cost-gated-council-token-optimization.md) - Shadow Test giảm 54.4% cold token (3,999->1,823) và 0-token cho lượt thường/cache.
+- [Quy trình video ngắn 6 bước có vòng tiến hóa](facts/workflow-video-ngan-6-buoc-co-tien-hoa.md) - Thêm bước ghi vết mỗi lần chạy và bước chưng cất CUP, ngưỡng 2 log mới được đề xuất, không tự sửa workflow (2026-11-26).
+- [Nâng cấp bắt buộc Q5-CVM v2.0 toàn Liên minh](facts/giao-thuc-bieu-quyet-q5-cvm-v2-tang-toc.md) - Micro-CVM <=35s, Early-Stop Lock, LoopFingerprintBreaker, Trọng số QC-5, Tiền lọc T0 & Cổng E1 cho Veto.
+- [Luật Phòng Giám Đốc 26/11](facts/luat-phong-giam-doc-20261126.md) - 10 luật chung: một repo một bên ghi, kiểm chỉ đọc không chạy pytest, thử gọi thợ trước, agy chỉ sinh văn bản, Codex -s read-only, ghi Sổ Cái, sao lưu .bak (2026-11-26).
+- [Sổ Cái v0.1.0](facts/so-cai-he-log-chung.md) - Hệ log chung D:\AI AGENT\so-cai: nhật ký jsonl chỉ ghi thêm, khóa liên kết, SQLite FTS không dấu, che bí mật; lệnh tim/lien-ket/ghi (2026-11-26).
+- [Nâng cấp bắt buộc: nhận việc qua Hàng chờ giao việc](facts/hang-cho-giao-viec-bat-buoc-toan-lien-minh.md) - L0 27/11: mọi thành viên nhận/nộp gói qua D:\AI AGENT\hang-cho, bàn giao liên tục, CAM tự vận hành giám sát V1-V8.
+- [Cầu nối Facebook Chrome Extension cho Javis (fb-chrome-bridge)](facts/cau-noi-facebook-chrome-extension-javis.md) - Javis dùng 7 tool fb_ext_* qua Chrome Extension cục bộ để đọc/soạn bài/hộp thư Fanpage không cần Meta App.
+- [Lõi Siêu Nhận Thức Chủ Động (Meta-Cognition Kernel) đã cấy vào Javis](facts/loi-sieu-nhan-thuc-chu-dong-javis.md) - Cấy lõi Meta-Cognition 4 nhịp vào user_profile.md (Always-On), CLAUDE.md, AGENTS.md, 16 agents và 2 skill cốt lõi.
+- [Kho chỉ mục T2 lưu trữ lạnh (Archive Index)](archive_index.md) - Chứa 56 mục T2 nguội, bản đồng bộ [Liên minh]/[DSH] và lịch sử theo ngày (cập nhật 2026-11-28 04:02+07:00); 100% tệp gốc còn nguyên trong `facts/`.
+- [[DSH] FACT: Bản nén tổng hợp hệ thống nằm tại D:\AI AGENT\LI](facts/cam-distilled-dsh_memory_mem_20261127_153539_9981e7.md) - [CAM E1] Bản nén tổng hợp hệ thống nằm tại D:\AI AGENT\LIEN MINH AI.zip (1.749 mục, ~22,3 MB,
+- [[DSH] DECISION: Quyết định 2026-12-02: L0 mua API Claude qua](facts/cam-distilled-dsh_memory_mem_20261202_202906_b362ca.md) - [CAM E1] Quyết định 2026-12-02: L0 mua API Claude qua gateway APIKEY.FAN (trả theo dùng) làm g
+- [[DSH] FACT: Trên máy DESKTOP-GRL3P0P của Admin, cửa sổ Power](facts/cam-distilled-dsh_memory_mem_20261202_221119_95fb18.md) - [CAM E1] Trên máy DESKTOP-GRL3P0P của Admin, cửa sổ PowerShell đen nhấp nháy ~0,2-0,9 giây mỗi
+- [[DSH] PREFERENCE: Người dùng yêu cầu giới hạn chi phí và thờ](facts/cam-distilled-dsh_memory_mem_20261202_224443_88d114.md) - [CAM E1] Người dùng yêu cầu giới hạn chi phí và thời gian mỗi phiên: không mở rộng sang kiểm t
+- [[DSH] FACT: Lõi siêu nhận thức v3.5 (Dual-Brain + Nano-Vacci](facts/cam-distilled-dsh_memory_mem_20261203_000536_3fe7e4.md) - [CAM E1] Lõi siêu nhận thức v3.5 (Dual-Brain + Nano-Vaccine 11 kháng thể) đã triển khai và kiể
+- [[DSH] DECISION: Ranh giới "mã nguồn hạt nhân" của DeepSeek: ](facts/cam-distilled-dsh_memory_mem_20261203_000536_f5e859.md) - [CAM E1] Ranh giới "mã nguồn hạt nhân" của DeepSeek: Lõi siêu nhận thức là kernel tính toán Py
+- [[DSH] PREFERENCE: Từ 2026-12-03, L0 chỉ dùng hai thành viên ](facts/cam-distilled-dsh_memory_mem_20261203_001048_6d856b.md) - [CAM E1] Từ 2026-12-03, L0 chỉ dùng hai thành viên trong định tuyến/giao việc: claude và deeps
+- [[DSH] FACT: Đã gỡ codex khỏi mọi registry dispatch: ruulee_r](facts/cam-distilled-dsh_memory_mem_20261203_001231_05f1a1.md) - [CAM E1] Đã gỡ codex khỏi mọi registry dispatch: ruulee_route team.json chỉ còn deepseek+claud
+- [[DSH] FACT: v3.6.0-candidate đã được vá (metacog_v36.py, sha](facts/cam-distilled-dsh_memory_mem_20261203_181612_f076bd.md) - [CAM E1] v3.6.0-candidate đã được vá (metacog_v36.py, sha256 f218d1d0..., backup .bak.20261203
+- [[DSH] FACT: Tại 2026-12-03: tài khoản DSH chỉ route deepseek](facts/cam-distilled-dsh_memory_mem_20261203_230355_ee4c4a.md) - [CAM E1] Tại 2026-12-03: tài khoản DSH chỉ route deepseek-account/deepseek-flash (E1); DeepSee
+- [[DSH] DECISION: Quyết định 2026-12-03: dùng deepseek-flash c](facts/cam-distilled-dsh_memory_mem_20261203_230735_bc42c1.md) - [CAM E1] Quyết định 2026-12-03: dùng deepseek-flash cho mọi tác vụ, bỏ mode CEO/Worker và khôn
+- [[DSH] PROCEDURE: Vòng lặp Telegram DSH đang chạy: supervisor](facts/cam-distilled-dsh_memory_mem_20261203_232645_213397.md) - [CAM E1] Vòng lặp Telegram DSH đang chạy: supervisor giữ bridge.js long-poll (C:\Users\Admin\.
+- [[DSH] USER_STATEMENT: Chủ muốn dùng Telegram làm bảng điều k](facts/cam-distilled-dsh_memory_mem_20261203_232843_83dfc8.md) - [CAM E1] Chủ muốn dùng Telegram làm bảng điều khiển: giám sát dự án, ra quyết định và cấp quyề
+- [[DSH] FACT: Lab D:\AI AGENT\lab gồm 5 thư mục: hang-cho (sổ ](facts/cam-distilled-dsh_memory_mem_20261203_235823_a20568.md) - [CAM E1] Lab D:\AI AGENT\lab gồm 5 thư mục: hang-cho (sổ việc chung so_viec.py + 14 gói + 7 th
+- [[DSH] FACT: Chặn hiện tại của lab (03/12 23:58): (1) DEEPSEE](facts/cam-distilled-dsh_memory_mem_20261203_235829_7395b3.md) - [CAM E1] Chặn hiện tại của lab (03/12 23:58): (1) DEEPSEEK_API_KEY vẫn thiếu — worker deepseek
+- [[DSH] USER_STATEMENT: L0 đặt mục tiêu giao dịch: lợi nhuận k](facts/cam-distilled-dsh_memory_mem_20261204_000054_99cd58.md) - [CAM E1] L0 đặt mục tiêu giao dịch: lợi nhuận không giới hạn, khối lượng theo vốn sở hữu (comp
+- [[DSH] USER_STATEMENT: L0 yêu cầu mục tiêu 5% mỗi ngày, chấp ](facts/cam-distilled-dsh_memory_mem_20261204_000848_b80d17.md) - [CAM E1] L0 yêu cầu mục tiêu 5% mỗi ngày, chấp nhận ít lệnh nhưng không giảm mục tiêu; Monte C
+- [[DSH] DECISION: L0 chọn phương án C: lập Dự án C "High-Frequ](facts/cam-distilled-dsh_memory_mem_20261204_001915_4d8793.md) - [CAM E1] L0 chọn phương án C: lập Dự án C "High-Frequency Edge Hunt" tại D:\AI AGENT\Agent Tra
+- [[DSH] PROCEDURE: Lỗi DSH MISSING_CREDENTIAL khi chạy `dsh he](facts/cam-distilled-dsh_memory_mem_20261204_001944_a69d86.md) - [CAM E1] Lỗi DSH MISSING_CREDENTIAL khi chạy `dsh headless` (worker deepseek của sổ việc): ngu
+- [[DSH] FACT: Đã sửa gốc lỗi ACL: chạy elevated icacls /setown](facts/cam-distilled-dsh_memory_mem_20261204_002619_562622.md) - [CAM E1] Đã sửa gốc lỗi ACL: chạy elevated icacls /setowner đổi chủ D:\AI AGENT từ SID máy khá
+- [[DSH] PROCEDURE: Sổ quyền agent: D:\AI AGENT\governance\gran](facts/cam-distilled-dsh_memory_mem_20261204_002619_cce078.md) - [CAM E1] Sổ quyền agent: D:\AI AGENT\governance\grants.cmd (request/confirm/list/revoke/check)
+- [[DSH] FACT: Agent Gate (D:\AI AGENT\agent-gate) đã được gia ](facts/cam-distilled-dsh_memory_mem_20261204_003048_bc5587.md) - [CAM E1] Agent Gate (D:\AI AGENT\agent-gate) đã được gia cố 2026-12-04: allow_mock_fallback=fa
+- [[DSH] DECISION: L0 đã ký 2 quyết định Dự án C ngày 2026-12-0](facts/cam-distilled-dsh_memory_mem_20261204_003419_066ff5.md) - [CAM E1] L0 đã ký 2 quyết định Dự án C ngày 2026-12-04: S1 dung sai drawdown p95 maxDD <= 30%;
+- [[DSH] DECISION: Chủ quyết định không xử lý sự cố lộ khoá API](facts/cam-distilled-dsh_memory_mem_20261204_003656_9fa6e1.md) - [CAM E1] Chủ quyết định không xử lý sự cố lộ khoá API tối 04/12 (không thu hồi/không thay khoá
+- [[DSH] FACT: dsh ghi usage.totalTokens LUỸ KẾ từng bước trong](facts/cam-distilled-dsh_memory_mem_20261204_003927_442d54.md) - [CAM E1] dsh ghi usage.totalTokens LUỸ KẾ từng bước trong log headless (8601 → 8828 → ... → 77
+- [[DSH] FACT: Trạng thái nguồn dữ liệu giá cho Edge Triage (04](facts/cam-distilled-dsh_memory_mem_20261204_003930_b2b097.md) - [CAM E1] Trạng thái nguồn dữ liệu giá cho Edge Triage (04/12/2026): Dukascopy datafeed chặn từ
+- [[DSH] FACT: Codex CLI trên máy chạy tốt tính đến 04/12/2026:](facts/cam-distilled-dsh_memory_mem_20261204_003930_feb9b2.md) - [CAM E1] Codex CLI trên máy chạy tốt tính đến 04/12/2026: `codex exec --skip-git-repo-check ".
+- [[DSH] FACT: Terminal MT5 Exness tại D:\MetaTrader 5 EXNESS (](facts/cam-distilled-dsh_memory_mem_20261204_004633_78b9dd.md) - [CAM E1] Terminal MT5 Exness tại D:\MetaTrader 5 EXNESS (portable, build 6230) ngày 2026-12-04
+- [[DSH] DECISION: Dự án C: không dùng lại credential/tài khoản](facts/cam-distilled-dsh_memory_mem_20261204_004637_85f7f3.md) - [CAM E1] Dự án C: không dùng lại credential/tài khoản của Dự án A và không dùng chung terminal
+- [[DSH] FACT: Dự án C: AMENDMENT A1 do L0 ký 2026-12-04 đặt lạ](facts/cam-distilled-dsh_memory_mem_20261204_004637_add159.md) - [CAM E1] Dự án C: AMENDMENT A1 do L0 ký 2026-12-04 đặt lại mục tiêu — N 50-60 lệnh/ngày, k_net
+- [[DSH] PROCEDURE: Chuẩn bàn giao đã áp dụng: mỗi dự án có HAN](facts/cam-distilled-dsh_memory_mem_20261204_062650_f31ea4.md) - [CAM E1] Chuẩn bàn giao đã áp dụng: mỗi dự án có HANDOVER.md 8 mục (danh tính, mục tiêu, trạng
+- [[DSH] PROCEDURE: Chuẩn phiên cho Claude: CLAUDE.md đã đặt ở ](facts/cam-distilled-dsh_memory_mem_20261204_062837_65e0f9.md) - [CAM E1] Chuẩn phiên cho Claude: CLAUDE.md đã đặt ở D:\AI AGENT, Agent Trading, Agent Trading
+- [Apikey Fan Gift And Ruulee Hybrid Council](facts/apikey-fan-gift-and-ruulee-hybrid-council.md)
+- [Ban Giao Darklord 20261126](facts/ban-giao-darklord-20261126.md)
+- [Behavioral Telemetry Profile](facts/behavioral-telemetry-profile.md)
+- [Bien Ban Hoi Dong Tien Hoa 20261123](facts/bien-ban-hoi-dong-tien-hoa-20261123.md)
+- [Cam Cot Song Va Van Hanh On Dinh](facts/cam-cot-song-va-van-hanh-on-dinh.md)
+- [Cam Distilled Alliance_0065_Cam_Alliance_Knowledge_Bri](facts/cam-distilled-alliance_0065_cam_alliance_knowledge_bri.md)
+- [Cam Distilled Alliance_0067_Bo_Phuc_Hoi_Sau_Cai_Lai_Wi](facts/cam-distilled-alliance_0067_bo_phuc_hoi_sau_cai_lai_wi.md)
+- [Cam Distilled Alliance_J0011_Cam_V31_Emergency_Rescue_](facts/cam-distilled-alliance_j0011_cam_v31_emergency_rescue_.md)
+- [Cam Distilled Alliance_J0012_Kich_Hoat_Vong_Lap_Tien_H](facts/cam-distilled-alliance_j0012_kich_hoat_vong_lap_tien_h.md)
+- [Cam Distilled Alliance_J0013_Cam_Distilled_Cam_Company](facts/cam-distilled-alliance_j0013_cam_distilled_cam_company.md)
+- [Cam Distilled Alliance_J0014_Cam_Distilled_H_I_Ng_V4_C](facts/cam-distilled-alliance_j0014_cam_distilled_h_i_ng_v4_c.md)
+- [Cam Distilled Alliance_J0015_Cost_Gated_Council_Token_](facts/cam-distilled-alliance_j0015_cost_gated_council_token_.md)
+- [Cam Distilled Alliance_J0017_Ngan_Sach_Cuu_Ho_Tra_Phi](facts/cam-distilled-alliance_j0017_ngan_sach_cuu_ho_tra_phi.md)
+- [Cam Distilled Alliance_J0018_Cam_Cot_Song_Va_Van_Hanh_](facts/cam-distilled-alliance_j0018_cam_cot_song_va_van_hanh_.md)
+- [Cam Distilled Alliance_J0019_Cam_Distilled_Evolution_L](facts/cam-distilled-alliance_j0019_cam_distilled_evolution_l.md)
+- [Cam Distilled Alliance_J0020_Chuan_Taskpack_Tieng_Anh_](facts/cam-distilled-alliance_j0020_chuan_taskpack_tieng_anh_.md)
+- [Cam Distilled Alliance_J0022_Workflow_Video_Ngan_6_Buo](facts/cam-distilled-alliance_j0022_workflow_video_ngan_6_buo.md)
+- [Cam Distilled Alliance_L0001_Hien_Chuong_Lien_Minh_Ai](facts/cam-distilled-alliance_l0001_hien_chuong_lien_minh_ai.md)
+- [Cam Distilled Alliance_L0002_Gioi_Han_Ky_Thuat_Telegra](facts/cam-distilled-alliance_l0002_gioi_han_ky_thuat_telegra.md)
+- [Cam Distilled Alliance_L0003_Cau_Noi_Telegram_Hai_Chie](facts/cam-distilled-alliance_l0003_cau_noi_telegram_hai_chie.md)
+- [Cam Distilled Alliance_L0004_Thanh_Vien_Javis_Gia_Nhap](facts/cam-distilled-alliance_l0004_thanh_vien_javis_gia_nhap.md)
+- [Cam Distilled Cam_Company_Kien_Truc_Van_Phong_Moi](facts/cam-distilled-cam_company_kien_truc_van_phong_moi.md)
+- [Cam Distilled Dsh_Memory_Mem_20261125_095252_049Ede](facts/cam-distilled-dsh_memory_mem_20261125_095252_049ede.md)
+- [Cam Distilled Dsh_Memory_Mem_20261126_233806_5Fe9B0](facts/cam-distilled-dsh_memory_mem_20261126_233806_5fe9b0.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_072358_Bd7Bb0](facts/cam-distilled-dsh_memory_mem_20261127_072358_bd7bb0.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_073247_9Db7Ce](facts/cam-distilled-dsh_memory_mem_20261127_073247_9db7ce.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_073449_0Aafe1](facts/cam-distilled-dsh_memory_mem_20261127_073449_0aafe1.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_074824_80A4D6](facts/cam-distilled-dsh_memory_mem_20261127_074824_80a4d6.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_113734_55A437](facts/cam-distilled-dsh_memory_mem_20261127_113734_55a437.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_143614_62B735](facts/cam-distilled-dsh_memory_mem_20261127_143614_62b735.md)
+- [Cam Distilled Dsh_Skill_Teamwork_Deepseek_Claude](facts/cam-distilled-dsh_skill_teamwork_deepseek_claude.md)
+- [Cam Distilled Evolution_Lesson_2026_11_24](facts/cam-distilled-evolution_lesson_2026_11_24.md)
+- [Cam Distilled Evolution_Lesson_2026_11_25](facts/cam-distilled-evolution_lesson_2026_11_25.md)
+- [Cam Distilled H_I_Ng_V4_Ch_Cam_Claude_Deepseek_Ph_N_H_](facts/cam-distilled-h_i_ng_v4_ch_cam_claude_deepseek_ph_n_h_.md)
+- [Cam Os V4 Antigravity 20261126](facts/cam-os-v4-antigravity-20261126.md)
+- [Cam V31 Emergency Rescue And Evolution](facts/cam-v31-emergency-rescue-and-evolution.md)
+- [Chia Se Anh Telegram Toan Lien Minh](facts/chia-se-anh-telegram-toan-lien-minh.md)
+- [Chuan Taskpack Tieng Anh Va Hang Doi San Viec](facts/chuan-taskpack-tieng-anh-va-hang-doi-san-viec.md)
+- [Chuan Voice Engineering Video Dong Luc](facts/chuan-voice-engineering-video-dong-luc.md)
+- [Chuyen Tac Vu Sang Chatgpt Desktop Khi Bi Chan](facts/chuyen-tac-vu-sang-chatgpt-desktop-khi-bi-chan.md)
+- [Co Che Khoa Doc Quyen Chong Sua Chong Javis Claude](facts/co-che-khoa-doc-quyen-chong-sua-chong-javis-claude.md)
+- [Distilled Tai Lieu Agent Transparent Dispatch](facts/distilled-tai-lieu-agent-transparent-dispatch.md)
+- [Dong Bo Tri Thuc Claude Chatgpt Desktop](facts/dong-bo-tri-thuc-claude-chatgpt-desktop.md)
+- [Du An Ea T Signal Semi Robot](facts/du-an-ea-t-signal-semi-robot.md)
+- [Ghi Nho Tien Hoa Co Kiem Soat](facts/ghi-nho-tien-hoa-co-kiem-soat.md)
+- [Giao Tiep Nguoi Va May 20261127](facts/giao-tiep-nguoi-va-may-20261127.md)
+- [Javis V2 Hop Dong Van Hanh](facts/javis-v2-hop-dong-van-hanh.md)
+- [Ke Hoach Nang Cap May Chuyen Ubuntu](facts/ke-hoach-nang-cap-may-chuyen-ubuntu.md)
+- [Kich Hoat Vong Lap Tien Hoa Moi Cau Tra Loi](facts/kich-hoat-vong-lap-tien-hoa-moi-cau-tra-loi.md)
+- [Ma Tran Giao Viec Model 20261126](facts/ma-tran-giao-viec-model-20261126.md)
+- [Nang Cap Q5 Cvm V2 Tang Toc Va Chinh Xac](facts/nang-cap-q5-cvm-v2-tang-toc-va-chinh-xac.md)
+- [Ngan Sach Cuu Ho Tra Phi](facts/ngan-sach-cuu-ho-tra-phi.md)
+- [Nghiem Thu Hanh Vi Acceptance Cases 20261126](facts/nghiem-thu-hanh-vi-acceptance-cases-20261126.md)
+- [Ngung Deepseek Local Go Ollama](facts/ngung-deepseek-local-go-ollama.md)
+- [Nho Va App Desktop Chatgpt Claude](facts/nho-va-app-desktop-chatgpt-claude.md)
+- [Onboarding Deepseek Lien Minh](facts/onboarding-deepseek-lien-minh.md)
+- [Onboarding Dola Va Perplexity Runner Doc Lap](facts/onboarding-dola-va-perplexity-runner-doc-lap.md)
+- [Onboarding Grok Thanh Vien Moi Lien Minh](facts/onboarding-grok-thanh-vien-moi-lien-minh.md)
+- [Onboarding Perplexity Va Dola Ai Lien Minh](facts/onboarding-perplexity-va-dola-ai-lien-minh.md)
+- [Phong Hop Noi Bo 3 Ben](facts/phong-hop-noi-bo-3-ben.md)
+- [Quyet Dinh L0 20261126](facts/quyet-dinh-l0-20261126.md)
+- [Tieu Chuan Bao Cao Hanh Dong Va 3 Goi Y](facts/tieu-chuan-bao-cao-hanh-dong-va-3-goi-y.md)
+- [Xac Nhan Ket Noi Telegram Truc Tiep Tung Model](facts/xac-nhan-ket-noi-telegram-truc-tiep-tung-model.md)
+- [QuantMarket Pro AI Terminal v1.0.0 (MT4/MT5 + Tự học A1)](facts/quantmarket-pro-ai-terminal-v1.md) - Phần mềm QuantMarket Pro (MT4/MT5 + Tự học A1) tại 01-Trading\QuantMarket-Pro.
+- [QuantMarket Pro v2.0: MT5 Chart-First HUD + Phễu lọc V2.3 + Treo VPS 24/7](facts/quantmarket-pro-v2-chart-first-vps.md) - QuantMarket Pro v2.0: Điều khiển trên Chart MT5, Phễu lọc V2.3 & Tự học VPS 24/7.
+- [QuantMarket Pro AI Terminal v2.1 Release (E1 Verified)](facts/quantmarket-pro-v2-1-release.md) - Hoan tat QuantMarket Pro v2.1 Portable Vault, 14-Strategy Shadow Arena, Chart-First MT5/MT4 EA, Cold-Path LLM, 24/24 pytest & MT5 compile 0 errors..
+- [QuantMarket Pro v2.2 VPS Hardening & Env-Gated MCP (E1 Verified)](facts/quantmarket-pro-v2-2-vps-hardening.md) - Hoan tat v2.2: 4 lop chong tu huy, tu nhan dien VPS/HOME_PC khoa MCP tren VPS, Telegram 2 chieu, Watchdog kep MT5+Python, 29/29 pytest PASSED..
+- [QuantMarket Pro v2.3 Multi-Chart 21-TF & Incident Lifecycle Fix](facts/quantmarket-pro-v2-3-multichart-21tf-incidents.md) - Sua loi M6 XAUUSDm, them thanh chon da Chart 1-Click, Crypto 24/7, Incident Log OPEN->RESOLVED va chan ro ri settings.json (33/33 pytest)..
+- [QuantMarket Pro v2.4 tích hợp chiến lược T-Signal WPR+BB đa khung M6/M12/M30 & Tự tối ưu AI](facts/quantmarket-pro-v24-tsignal-wpr-bb-mtf.md) - QuantMarket Pro v2.4 tích hợp T-Signal WPR+BB M6/M12/M30 và bộ tự tối ưu chống Overfit.
+- [QuantMarket Pro v2.5 nâng cấp Menu dọc Bước 1-5, Chat AI (.mq5/Ảnh Vision), Ngân sách linh hoạt & Tải Log](facts/quantmarket-pro-v25-vertical-ux-ai-chat-logs.md) - QuantMarket Pro v2.5: Menu dọc Bước 1-5, Chat AI .mq5/ảnh, Ngân sách linh hoạt & Tải Log.
+- [Bai Hoc Van Hanh 24H 20261210](facts/bai-hoc-van-hanh-24h-20261210.md)
+- [Chong Loi Access Denied Uac 1Click 20261210](facts/chong-loi-access-denied-uac-1click-20261210.md)

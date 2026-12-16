@@ -1,0 +1,16 @@
+# Kiểm tra workspace và Bridge — bước #2206
+
+Thời điểm máy 2026-12-06 10:15–10:16 +07. Chỉ đọc, không đổi ACL/quyền, không tải extension, không điều khiển Facebook, tab hay debugger; không sửa source. Đây không phải chứng nhận độc quyền.
+
+## Ba việc Bridge
+- `javis_task(op=list)` hiện trả “Chưa có việc nào trong hàng đợi”, không cung cấp chi tiết ba việc hoặc phạm vi ghi. Không suy ra toàn hệ thống không có worker.
+- Đối chiếu `Javis/kanban.json` bằng `Get-Content 'Javis\kanban.json' -Raw -Encoding UTF8 | ConvertFrom-Json`, lọc các ID và các trường status, claimed_by, current_run_id, claim_expires_at: `t_3ac5bee43154` archived, `t_e2e1397799b5` cancelled, `t_a65ef37fefd0` cancelled; ba claim và current_run_id rỗng, hạn claim 0. Đây là snapshot xuất từ SQLite có `updated` tương đương 2026-12-04 23:01:56 +07, cũ gần 35 giờ; KHÔNG chứng minh trạng thái runtime hiện tại, tiến trình khác, hay ranh giới ghi tương lai. Lịch sử phạm vi: `dieu-phoi-bridge-kiem-tra-bo-sung.md`; intent không chỉ định tập file được phép ghi; từng tạo bản sao dưới reports. Không có xác nhận trực tiếp của các chủ thể ghi.
+
+## Workspace/backup
+Workspace có sẵn: `facebook-pro-ai-khao-sat/workspace-doc-lap-35dcdeb67aac4494b15ef631aff3d445/source/`. Chạy `Get-ChildItem $p -Recurse -File` và `Get-FileHash ... -Algorithm SHA256`: năm file source khớp năm SHA-256 baseline trong `kiem-tra-sao-luu-bang-chung.md`, gồm icon; đây là đối chiếu với hash lịch sử, không phải kiểm tra lại trực tiếp bản backup và nguồn hiện tại. Backup và phục hồi thử đã ghi trong báo cáo đó. `icacls $p` cho thấy quyền kế thừa Modify của nhiều SID và nhóm CodexSandboxUsers; SYSTEM, Administrators, Admin Full. Do đó đường dẫn riêng và hash không chứng minh không có ai khác ghi; không thử giành khóa hoặc thay ACL.
+
+## Tab/debugger
+`fb_ext_status`: connected=false, paused=false, safe_mode=false, pending_commands=0, active_fb_url=https://www.facebook.com/, tên tab hiển thị chuỗi “2TOOL Auto Like đang hoạt động, giãn cách trung bình (500s)”. Đây là dữ liệu trạng thái do tool trả, có thể cũ khi disconnected; không chứng minh nội dung, hoạt động thật, chủ tab hoặc debugger. Không tác động vào tab. `Get-CimInstance Win32_Process`: Chrome browser PID 6276 không có tham số remote-debugging trên command line; đây không chứng minh không có extension attach qua chrome.debugger. PID node 16120 `bridge.js` là con của PID 7436 có command line `telegram-bridge\bridge-supervisor.ps1`, không được nhầm với Facebook Bridge. Không xác định được mọi file handle, debugger owner hoặc mapping tiến trình–task. Chưa có bằng chứng xung đột thực tế cũng chưa chứng minh không dùng chung.
+
+## Kết luận
+Cổng độc quyền ghi và tab/debugger **chưa đạt**: thiếu cơ chế đảm bảo toàn bộ bên ghi phối hợp hoặc khóa thực tế trong suốt thời gian thao tác, và thiếu cách xác minh/quản lý chủ thể tab/debugger. Trạng thái Kanban cũ, ACL và workspace riêng không thay thế được các điều kiện đó. Không sửa hay test extension; không kết luận về cách ly mạng do nhánh QA phụ trách. Có thể sử dụng bản sao hiện có khi kiểm chứng được một đầu mối ghi và điều phối các bên cùng quyền; phải xác minh lại tài nguyên ngay trước và trong lúc sử dụng, không kết luận độc quyền chỉ nhờ chụp snapshot.

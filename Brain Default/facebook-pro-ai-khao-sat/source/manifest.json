@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Tool FB Pro v31.2",
+  "version": "31.2",
+  "description": "Auto like/comment FB voi AI da key, API status, timeout fix",
+  "permissions": ["storage", "debugger"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*",
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": { "16": "icon.png", "48": "icon.png", "128": "icon.png" }
+  },
+  "icons": { "16": "icon.png", "48": "icon.png", "128": "icon.png" },
+  "content_scripts": [
+    {
+      "matches": ["*://*.facebook.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Kiểm định Skill Router Brain Default, 06/12/2026
+
+- Thêm 8 GSAP và 15 Superpowers tại `skills/<slug>/SKILL.md`. Bản chưng cất tiếng Việt, mỗi mô tả tối đa 150 ký tự. Nguồn Codex tại `.agents/skills/` và lockfile giữ nguyên. Bộ cài có dry-run `python -X utf8 qa/register_gsap_superpowers.py`; chạy lại sau đăng ký không phát sinh tệp mới.
+- Dùng module `server/skill_router.py` của Javis xác nhận 55 skill bật, 55 YAML đọc hợp lệ và 23 nội dung canonical khớp bộ cài. Gateway nạp thực tế `gsap-scrolltrigger` và `systematic-debugging`; tìm GSAP React trả `gsap-react` trước tiên.
+- Kiểm `skill_finder.decision(skill_finder.suggest(...))`: 7/7 ca đúng kỳ vọng (React, ScrollTrigger, timeline, debug, bằng chứng hoàn thành, câu chào không nạp, toán vẫn nạp skill cũ). Đây là kiểm quyết định router cục bộ, chưa phải chạy tác vụ đầu cuối trong phiên mới.
+- CAM giữ quyền và quy trình nhiều bước; Meta-Cognition giữ luồng nhẹ; Superpowers bổ trợ kỹ thuật theo tác vụ. GSAP dùng cho animation web, không thay quy trình dựng video. Javis Core lưu ưu tiên Caveman, Playwright MCP, Taste, GSAP, Superpowers tại mục 5; hoàn tác thiết lập này bằng `javis_improve op=undo id=90`.
+- Rà tĩnh các chỉ dẫn liên quan đến năm mục Superpowers đã bị cảnh báo MEDIUM. Bản Javis không mang theo script upstream, không buộc nạp khi bắt đầu hội thoại, không tự đọc toàn bộ transcript hoặc gửi báo cáo. Không xác nhận bản upstream đã an toàn; chưa có nghiệm thu bảo mật độc lập.
+- Nếu cần lùi đăng ký, tắt 23 slug mới tại Javis, giữ nguyên gói Codex. Danh sách chính xác nằm trong `GSAP` và `SP` của `qa/register_gsap_superpowers.py`; không động đến 32 skill cũ. Chưa thử hoàn tác trên brain đang dùng.

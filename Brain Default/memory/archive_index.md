@@ -1,0 +1,142 @@
+# Bộ nhớ Javis - Kho Lưu Trữ Lạnh (Bi-Temporal + ACT-R v3.6)
+
+> Cập nhật lúc 2026-12-15 09:48+07:00. Chỉ mục FTS5 đầy đủ (có `valid_from`/`valid_until`/`superseded_by`) tại `memory/bitemporal_index.sqlite3`.
+> 100% tệp vật lý trong `facts/` được bảo toàn nguyên vẹn.
+
+## T2 Đã Thay Thế Theo Chuỗi Phiên Bản / Superseded (6 mục)
+- [QuantMarket Pro AI Terminal v1.0.0 (MT4/MT5 + Tự học A1)](facts/quantmarket-pro-ai-terminal-v1.md) - Phần mềm QuantMarket Pro (MT4/MT5 + Tự học A1) tại 01-Trading\QuantMarket-Pro.
+- [QuantMarket Pro v2.0: MT5 Chart-First HUD + Phễu lọc V2.3 + Treo VPS 24/7](facts/quantmarket-pro-v2-chart-first-vps.md) - QuantMarket Pro v2.0: Điều khiển trên Chart MT5, Phễu lọc V2.3 & Tự học VPS 24/7.
+- [QuantMarket Pro AI Terminal v2.1 Release (E1 Verified)](facts/quantmarket-pro-v2-1-release.md) - Hoan tat QuantMarket Pro v2.1 Portable Vault, 14-Strategy Shadow Arena, Chart-First MT5/MT4 EA, Cold-Path LLM, 24/24 pytest & MT5 compile 0 errors..
+- [QuantMarket Pro v2.2 VPS Hardening & Env-Gated MCP (E1 Verified)](facts/quantmarket-pro-v2-2-vps-hardening.md) - Hoan tat v2.2: 4 lop chong tu huy, tu nhan dien VPS/HOME_PC khoa MCP tren VPS, Telegram 2 chieu, Watchdog kep MT5+Python, 29/29 pytest PASSED..
+- [QuantMarket Pro v2.3 Multi-Chart 21-TF & Incident Lifecycle Fix](facts/quantmarket-pro-v2-3-multichart-21tf-incidents.md) - Sua loi M6 XAUUSDm, them thanh chon da Chart 1-Click, Crypto 24/7, Incident Log OPEN->RESOLVED va chan ro ri settings.json (33/33 pytest)..
+- [QuantMarket Pro v2.4 tích hợp chiến lược T-Signal WPR+BB đa khung M6/M12/M30 & Tự tối ưu AI](facts/quantmarket-pro-v24-tsignal-wpr-bb-mtf.md) - QuantMarket Pro v2.4 tích hợp T-Signal WPR+BB M6/M12/M30 và bộ tự tối ưu chống Overfit.
+
+## T2 Lịch sử & Tri thức Nguội (66 mục)
+- [Quyet Dinh L0 20261126](facts/quyet-dinh-l0-20261126.md)
+- [Cam Cot Song Va Van Hanh On Dinh](facts/cam-cot-song-va-van-hanh-on-dinh.md)
+- [Ban Giao Darklord 20261126](facts/ban-giao-darklord-20261126.md)
+- [Nghiem Thu Hanh Vi Acceptance Cases 20261126](facts/nghiem-thu-hanh-vi-acceptance-cases-20261126.md)
+- [Chuan Taskpack Tieng Anh Va Hang Doi San Viec](facts/chuan-taskpack-tieng-anh-va-hang-doi-san-viec.md)
+- [Cam Distilled Evolution_Lesson_2026_11_25](facts/cam-distilled-evolution_lesson_2026_11_25.md)
+- [Cam Distilled Cam_Company_Kien_Truc_Van_Phong_Moi](facts/cam-distilled-cam_company_kien_truc_van_phong_moi.md)
+- [Cam Distilled H_I_Ng_V4_Ch_Cam_Claude_Deepseek_Ph_N_H_](facts/cam-distilled-h_i_ng_v4_ch_cam_claude_deepseek_ph_n_h_.md)
+- [Distilled Tai Lieu Agent Transparent Dispatch](facts/distilled-tai-lieu-agent-transparent-dispatch.md)
+- [Apikey Fan Gift And Ruulee Hybrid Council](facts/apikey-fan-gift-and-ruulee-hybrid-council.md)
+- [Kich Hoat Vong Lap Tien Hoa Moi Cau Tra Loi](facts/kich-hoat-vong-lap-tien-hoa-moi-cau-tra-loi.md)
+- [Cam V31 Emergency Rescue And Evolution](facts/cam-v31-emergency-rescue-and-evolution.md)
+- [Onboarding Deepseek Lien Minh](facts/onboarding-deepseek-lien-minh.md)
+- [Cam Os V4 Antigravity 20261126](facts/cam-os-v4-antigravity-20261126.md)
+- [Ma Tran Giao Viec Model 20261126](facts/ma-tran-giao-viec-model-20261126.md)
+- [Onboarding Dola Va Perplexity Runner Doc Lap](facts/onboarding-dola-va-perplexity-runner-doc-lap.md)
+- [Onboarding Perplexity Va Dola Ai Lien Minh](facts/onboarding-perplexity-va-dola-ai-lien-minh.md)
+- [Bien Ban Hoi Dong Tien Hoa 20261123](facts/bien-ban-hoi-dong-tien-hoa-20261123.md)
+- [Onboarding Grok Thanh Vien Moi Lien Minh](facts/onboarding-grok-thanh-vien-moi-lien-minh.md)
+- [Chuan Voice Engineering Video Dong Luc](facts/chuan-voice-engineering-video-dong-luc.md)
+- [Dong Bo Tri Thuc Claude Chatgpt Desktop](facts/dong-bo-tri-thuc-claude-chatgpt-desktop.md)
+- [Behavioral Telemetry Profile](facts/behavioral-telemetry-profile.md)
+- [Du An Ea T Signal Semi Robot](facts/du-an-ea-t-signal-semi-robot.md)
+- [Chuyen Tac Vu Sang Chatgpt Desktop Khi Bi Chan](facts/chuyen-tac-vu-sang-chatgpt-desktop-khi-bi-chan.md)
+- [Nho Va App Desktop Chatgpt Claude](facts/nho-va-app-desktop-chatgpt-claude.md)
+- [Cam Distilled Evolution_Lesson_2026_11_24](facts/cam-distilled-evolution_lesson_2026_11_24.md)
+- [Ngan Sach Cuu Ho Tra Phi](facts/ngan-sach-cuu-ho-tra-phi.md)
+- [Phong Hop Noi Bo 3 Ben](facts/phong-hop-noi-bo-3-ben.md)
+- [Ke Hoach Nang Cap May Chuyen Ubuntu](facts/ke-hoach-nang-cap-may-chuyen-ubuntu.md)
+- [Ngung Deepseek Local Go Ollama](facts/ngung-deepseek-local-go-ollama.md)
+- [QuantMarket Pro v2.5 nâng cấp Menu dọc Bước 1-5, Chat AI (.mq5/Ảnh Vision), Ngân sách linh hoạt & Tải Log](facts/quantmarket-pro-v25-vertical-ux-ai-chat-logs.md) - QuantMarket Pro v2.5: Menu dọc Bước 1-5, Chat AI .mq5/ảnh, Ngân sách linh hoạt & Tải Log.
+- [Tieu Chuan Bao Cao Hanh Dong Va 3 Goi Y](facts/tieu-chuan-bao-cao-hanh-dong-va-3-goi-y.md)
+- [Giao Tiep Nguoi Va May 20261127](facts/giao-tiep-nguoi-va-may-20261127.md)
+- [Co Che Khoa Doc Quyen Chong Sua Chong Javis Claude](facts/co-che-khoa-doc-quyen-chong-sua-chong-javis-claude.md)
+- [Chong Loi Access Denied Uac 1Click 20261210](facts/chong-loi-access-denied-uac-1click-20261210.md)
+- [Javis V2 Hop Dong Van Hanh](facts/javis-v2-hop-dong-van-hanh.md)
+- [Bai Hoc Van Hanh 24H 20261210](facts/bai-hoc-van-hanh-24h-20261210.md)
+- [Ghi Nho Tien Hoa Co Kiem Soat](facts/ghi-nho-tien-hoa-co-kiem-soat.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_113734_55A437](facts/cam-distilled-dsh_memory_mem_20261127_113734_55a437.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_143614_62B735](facts/cam-distilled-dsh_memory_mem_20261127_143614_62b735.md)
+- [Chia Se Anh Telegram Toan Lien Minh](facts/chia-se-anh-telegram-toan-lien-minh.md)
+- [Cam Distilled Alliance_0067_Bo_Phuc_Hoi_Sau_Cai_Lai_Wi](facts/cam-distilled-alliance_0067_bo_phuc_hoi_sau_cai_lai_wi.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_073449_0Aafe1](facts/cam-distilled-dsh_memory_mem_20261127_073449_0aafe1.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_074824_80A4D6](facts/cam-distilled-dsh_memory_mem_20261127_074824_80a4d6.md)
+- [Cam Distilled Dsh_Memory_Mem_20261126_233806_5Fe9B0](facts/cam-distilled-dsh_memory_mem_20261126_233806_5fe9b0.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_072358_Bd7Bb0](facts/cam-distilled-dsh_memory_mem_20261127_072358_bd7bb0.md)
+- [Cam Distilled Dsh_Memory_Mem_20261127_073247_9Db7Ce](facts/cam-distilled-dsh_memory_mem_20261127_073247_9db7ce.md)
+- [Xac Nhan Ket Noi Telegram Truc Tiep Tung Model](facts/xac-nhan-ket-noi-telegram-truc-tiep-tung-model.md)
+- [Cam Distilled Alliance_0065_Cam_Alliance_Knowledge_Bri](facts/cam-distilled-alliance_0065_cam_alliance_knowledge_bri.md)
+- [Cam Distilled Alliance_J0011_Cam_V31_Emergency_Rescue_](facts/cam-distilled-alliance_j0011_cam_v31_emergency_rescue_.md)
+- [Cam Distilled Alliance_J0012_Kich_Hoat_Vong_Lap_Tien_H](facts/cam-distilled-alliance_j0012_kich_hoat_vong_lap_tien_h.md)
+- [Cam Distilled Alliance_J0013_Cam_Distilled_Cam_Company](facts/cam-distilled-alliance_j0013_cam_distilled_cam_company.md)
+- [Cam Distilled Alliance_J0014_Cam_Distilled_H_I_Ng_V4_C](facts/cam-distilled-alliance_j0014_cam_distilled_h_i_ng_v4_c.md)
+- [Cam Distilled Alliance_J0015_Cost_Gated_Council_Token_](facts/cam-distilled-alliance_j0015_cost_gated_council_token_.md)
+- [Cam Distilled Alliance_J0017_Ngan_Sach_Cuu_Ho_Tra_Phi](facts/cam-distilled-alliance_j0017_ngan_sach_cuu_ho_tra_phi.md)
+- [Cam Distilled Alliance_J0018_Cam_Cot_Song_Va_Van_Hanh_](facts/cam-distilled-alliance_j0018_cam_cot_song_va_van_hanh_.md)
+- [Cam Distilled Alliance_J0019_Cam_Distilled_Evolution_L](facts/cam-distilled-alliance_j0019_cam_distilled_evolution_l.md)
+- [Cam Distilled Alliance_J0020_Chuan_Taskpack_Tieng_Anh_](facts/cam-distilled-alliance_j0020_chuan_taskpack_tieng_anh_.md)
+- [Cam Distilled Alliance_J0022_Workflow_Video_Ngan_6_Buo](facts/cam-distilled-alliance_j0022_workflow_video_ngan_6_buo.md)
+- [Cam Distilled Alliance_L0001_Hien_Chuong_Lien_Minh_Ai](facts/cam-distilled-alliance_l0001_hien_chuong_lien_minh_ai.md)
+- [Cam Distilled Alliance_L0002_Gioi_Han_Ky_Thuat_Telegra](facts/cam-distilled-alliance_l0002_gioi_han_ky_thuat_telegra.md)
+- [Cam Distilled Alliance_L0003_Cau_Noi_Telegram_Hai_Chie](facts/cam-distilled-alliance_l0003_cau_noi_telegram_hai_chie.md)
+- [Cam Distilled Alliance_L0004_Thanh_Vien_Javis_Gia_Nhap](facts/cam-distilled-alliance_l0004_thanh_vien_javis_gia_nhap.md)
+- [Cam Distilled Dsh_Memory_Mem_20261125_095252_049Ede](facts/cam-distilled-dsh_memory_mem_20261125_095252_049ede.md)
+- [Cam Distilled Dsh_Skill_Teamwork_Deepseek_Claude](facts/cam-distilled-dsh_skill_teamwork_deepseek_claude.md)
+- [Nang Cap Q5 Cvm V2 Tang Toc Va Chinh Xac](facts/nang-cap-q5-cvm-v2-tang-toc-va-chinh-xac.md)
+
+## T2 Bản Đồng Bộ Ngoại Biên [Liên minh] / [DSH] (57 mục)
+- [[DSH] FACT: P0 đã triển khai trong RUULEE v6.4.0: allowlist ](facts/cam-distilled-dsh_memory_mem_20261127_113734_55a437.md) - [CAM E1] P0 đã triển khai trong RUULEE v6.4.0: allowlist subcommand/đường dẫn, apply cần confi
+- [[DSH] FACT: Diễn tập phục hồi P1 bằng script đã đạt: restore](facts/cam-distilled-dsh_memory_mem_20261127_143614_62b735.md) - [CAM E1] Diễn tập phục hồi P1 bằng script đã đạt: restore 1.746 tệp vào sandbox 2,26 giây, dri
+- [[Liên minh] Bộ phục hồi sau cài lại Windows và giới hạn DPAP](facts/cam-distilled-alliance_0067_bo_phuc_hoi_sau_cai_lai_wi.md) - [CAM E1] Mục tiêu: cài lại Windows vẫn dựng lại được DSH + CAM + tri thức Liên minh.
+- [[DSH] PROCEDURE: Tự động hóa DSH-Telegram đã bật: bridge-sup](facts/cam-distilled-dsh_memory_mem_20261127_073449_0aafe1.md) - [CAM E1] Tự động hóa DSH-Telegram đã bật: bridge-supervisor.ps1 giữ bridge sống và chạy allian
+- [[DSH] PROCEDURE: Bộ phục hồi sau cài lại máy: python C:\User](facts/cam-distilled-dsh_memory_mem_20261127_074824_80a4d6.md) - [CAM E1] Bộ phục hồi sau cài lại máy: python C:\Users\Admin\.dsh\recovery\backup_recovery.py b
+- [[DSH] FACT: CAM là hub thay Javis tại http://127.0.0.1:8787;](facts/cam-distilled-dsh_memory_mem_20261126_233806_5fe9b0.md) - [CAM E1] CAM là hub thay Javis tại http://127.0.0.1:8787; mọi lệnh ghi cần X-CAM-Token đọc từ 
+- [[DSH] PROCEDURE: Telegram bridge của DeepSeek: bot @DeepSeek](facts/cam-distilled-dsh_memory_mem_20261127_072358_bd7bb0.md) - [CAM E1] Telegram bridge của DeepSeek: bot @DeepSeekThangLee_bot, chỉ nhận chat 1894254685; ch
+- [[DSH] FACT: Nguyên nhân lỗi Telegram 409 với bot @DeepSeekTh](facts/cam-distilled-dsh_memory_mem_20261127_073247_9db7ce.md) - [CAM E1] Nguyên nhân lỗi Telegram 409 với bot @DeepSeekThangLee_bot: daemon Javis alliance_bot
+- [[Liên minh] CAM ↔ Alliance Knowledge Bridge](facts/cam-distilled-alliance_0065_cam_alliance_knowledge_bri.md) - [CAM E2] Cầu nối tri thức giữa Council Agent Manager (CAM), kho tri thức Liên minh và lõi RUUL
+- [[Liên minh] Cam V31 Emergency Rescue And Evolution](facts/cam-distilled-alliance_j0011_cam_v31_emergency_rescue_.md) - [CAM E2] Antigravity phối hợp cùng Javis OS hoàn tất xử lý trọn gói 10 hạng mục lỗi và yêu cầu
+- [[Liên minh] Kich Hoat Vong Lap Tien Hoa Moi Cau Tra Loi](facts/cam-distilled-alliance_j0012_kich_hoat_vong_lap_tien_h.md) - [CAM E1] Chỉ thị trực tiếp từ L0 Thắng Lee (2026-11-25): Phương thức tiến hóa (RUULEE v6.0 + H
+- [[Liên minh] Cost Gated Council Token Optimization](facts/cam-distilled-alliance_j0015_cost_gated_council_token_.md) - [CAM E1] Bài học E1 từ L0 Thắng Lee (2026-11-25): Không gọi API apikey.fan ở mọi lượt. Áp dụng
+- [[Liên minh] Ngan Sach Cuu Ho Tra Phi](facts/cam-distilled-alliance_j0017_ngan_sach_cuu_ho_tra_phi.md) - [CAM E2] Chủ giới hạn API trợ giúp trả phí ở 3.000 token/ngày cho thiết kế cứu hộ. Khi không t
+- [[Liên minh] Cam Cot Song Va Van Hanh On Dinh](facts/cam-distilled-alliance_j0018_cam_cot_song_va_van_hanh_.md) - [CAM E2] Bản chưng cất lớp CAM cho tra cứu nhanh. Chi tiết có citation tại `wiki/cot-song-cam-
+- [[Liên minh] Chuan Taskpack Tieng Anh Va Hang Doi San Viec](facts/cam-distilled-alliance_j0020_chuan_taskpack_tieng_anh_.md) - [CAM E2] Chuẩn gói giao việc **TaskPacket v1 bằng tiếng Anh** và hàng đợi san việc cục bộ `Jav
+- [[Liên minh] Workflow Video Ngan 6 Buoc Co Tien Hoa](facts/cam-distilled-alliance_j0022_workflow_video_ngan_6_buo.md) - [CAM E2] Quy trình `san-xuat-video-ngan-1-phut` được nâng từ 4 bước tĩnh lên **6 bước có vòng 
+- [[Liên minh] Hiến chương Liên minh AI](facts/cam-distilled-alliance_l0001_hien_chuong_lien_minh_ai.md) - [CAM E2] Liên minh AI do ThangLee lập ra để các agent của mình **phối hợp và chia sẻ tri thức*
+- [[Liên minh] Giới hạn kỹ thuật: Telegram cấm bot nhắn bot](facts/cam-distilled-alliance_l0002_gioi_han_ky_thuat_telegra.md) - [CAM E2] Chủ sở hữu yêu cầu kết nối `deepseek-lead` với `javis` (@ThangLeeJavisBot).
+- [[Liên minh] Thành viên javis gia nhập Liên minh AI (handshak](facts/cam-distilled-alliance_l0004_thanh_vien_javis_gia_nhap.md) - [CAM E2] Handshake chính thức **thành công** ngày 2026-11-24 lúc 00:39 (+07:00).
+- [[DSH] PROCEDURE: Quy trình đội DeepSeek-Claude: dùng ruulee_](facts/cam-distilled-dsh_memory_mem_20261125_095252_049ede.md) - [CAM E1] Quy trình đội DeepSeek-Claude: dùng ruulee_route plan để chấm D/T1-T5 và chọn primary
+- [[DSH] Skill: teamwork-deepseek-claude](facts/cam-distilled-dsh_skill_teamwork_deepseek_claude.md) - [CAM E1] Quy trình phối hợp đội DeepSeek ↔ Claude dựa trên ma trận năng lực 9 trục và ma trận 
+- [[Liên minh] Cam Distilled Cam_Company_Kien_Truc_Van_Phong_Mo](facts/cam-distilled-alliance_j0013_cam_distilled_cam_company.md) - [CAM E1] ---
+- [[Liên minh] Cam Distilled H_I_Ng_V4_Ch_Cam_Claude_Deepseek_P](facts/cam-distilled-alliance_j0014_cam_distilled_h_i_ng_v4_c.md) - [CAM E1] ---
+- [[Liên minh] Cam Distilled Evolution_Lesson_2026_11_25](facts/cam-distilled-alliance_j0019_cam_distilled_evolution_l.md) - [CAM E1] ---
+- [[Liên minh] Cầu nối Telegram hai chiều của deepseek-lead](facts/cam-distilled-alliance_l0003_cau_noi_telegram_hai_chie.md) - [CAM E2] | Thành phần | Đường dẫn | Vai trò |
+- [[DSH] PROCEDURE: Chuẩn bàn giao đã áp dụng: mỗi dự án có HAN](facts/cam-distilled-dsh_memory_mem_20261204_062650_f31ea4.md) - [CAM E1] Chuẩn bàn giao đã áp dụng: mỗi dự án có HANDOVER.md 8 mục (danh tính, mục tiêu, trạng
+- [[DSH] PROCEDURE: Chuẩn phiên cho Claude: CLAUDE.md đã đặt ở ](facts/cam-distilled-dsh_memory_mem_20261204_062837_65e0f9.md) - [CAM E1] Chuẩn phiên cho Claude: CLAUDE.md đã đặt ở D:\AI AGENT, Agent Trading, Agent Trading
+- [[DSH] FACT: v3.6.0-candidate đã được vá (metacog_v36.py, sha](facts/cam-distilled-dsh_memory_mem_20261203_181612_f076bd.md) - [CAM E1] v3.6.0-candidate đã được vá (metacog_v36.py, sha256 f218d1d0..., backup .bak.20261203
+- [[DSH] FACT: Tại 2026-12-03: tài khoản DSH chỉ route deepseek](facts/cam-distilled-dsh_memory_mem_20261203_230355_ee4c4a.md) - [CAM E1] Tại 2026-12-03: tài khoản DSH chỉ route deepseek-account/deepseek-flash (E1); DeepSee
+- [[DSH] DECISION: Quyết định 2026-12-03: dùng deepseek-flash c](facts/cam-distilled-dsh_memory_mem_20261203_230735_bc42c1.md) - [CAM E1] Quyết định 2026-12-03: dùng deepseek-flash cho mọi tác vụ, bỏ mode CEO/Worker và khôn
+- [[DSH] PROCEDURE: Vòng lặp Telegram DSH đang chạy: supervisor](facts/cam-distilled-dsh_memory_mem_20261203_232645_213397.md) - [CAM E1] Vòng lặp Telegram DSH đang chạy: supervisor giữ bridge.js long-poll (C:\Users\Admin\.
+- [[DSH] USER_STATEMENT: Chủ muốn dùng Telegram làm bảng điều k](facts/cam-distilled-dsh_memory_mem_20261203_232843_83dfc8.md) - [CAM E1] Chủ muốn dùng Telegram làm bảng điều khiển: giám sát dự án, ra quyết định và cấp quyề
+- [[DSH] FACT: Lab D:\AI AGENT\lab gồm 5 thư mục: hang-cho (sổ ](facts/cam-distilled-dsh_memory_mem_20261203_235823_a20568.md) - [CAM E1] Lab D:\AI AGENT\lab gồm 5 thư mục: hang-cho (sổ việc chung so_viec.py + 14 gói + 7 th
+- [[DSH] FACT: Chặn hiện tại của lab (03/12 23:58): (1) DEEPSEE](facts/cam-distilled-dsh_memory_mem_20261203_235829_7395b3.md) - [CAM E1] Chặn hiện tại của lab (03/12 23:58): (1) DEEPSEEK_API_KEY vẫn thiếu — worker deepseek
+- [[DSH] USER_STATEMENT: L0 đặt mục tiêu giao dịch: lợi nhuận k](facts/cam-distilled-dsh_memory_mem_20261204_000054_99cd58.md) - [CAM E1] L0 đặt mục tiêu giao dịch: lợi nhuận không giới hạn, khối lượng theo vốn sở hữu (comp
+- [[DSH] USER_STATEMENT: L0 yêu cầu mục tiêu 5% mỗi ngày, chấp ](facts/cam-distilled-dsh_memory_mem_20261204_000848_b80d17.md) - [CAM E1] L0 yêu cầu mục tiêu 5% mỗi ngày, chấp nhận ít lệnh nhưng không giảm mục tiêu; Monte C
+- [[DSH] DECISION: L0 chọn phương án C: lập Dự án C "High-Frequ](facts/cam-distilled-dsh_memory_mem_20261204_001915_4d8793.md) - [CAM E1] L0 chọn phương án C: lập Dự án C "High-Frequency Edge Hunt" tại D:\AI AGENT\Agent Tra
+- [[DSH] PROCEDURE: Lỗi DSH MISSING_CREDENTIAL khi chạy `dsh he](facts/cam-distilled-dsh_memory_mem_20261204_001944_a69d86.md) - [CAM E1] Lỗi DSH MISSING_CREDENTIAL khi chạy `dsh headless` (worker deepseek của sổ việc): ngu
+- [[DSH] FACT: Đã sửa gốc lỗi ACL: chạy elevated icacls /setown](facts/cam-distilled-dsh_memory_mem_20261204_002619_562622.md) - [CAM E1] Đã sửa gốc lỗi ACL: chạy elevated icacls /setowner đổi chủ D:\AI AGENT từ SID máy khá
+- [[DSH] PROCEDURE: Sổ quyền agent: D:\AI AGENT\governance\gran](facts/cam-distilled-dsh_memory_mem_20261204_002619_cce078.md) - [CAM E1] Sổ quyền agent: D:\AI AGENT\governance\grants.cmd (request/confirm/list/revoke/check)
+- [[DSH] FACT: Agent Gate (D:\AI AGENT\agent-gate) đã được gia ](facts/cam-distilled-dsh_memory_mem_20261204_003048_bc5587.md) - [CAM E1] Agent Gate (D:\AI AGENT\agent-gate) đã được gia cố 2026-12-04: allow_mock_fallback=fa
+- [[DSH] DECISION: L0 đã ký 2 quyết định Dự án C ngày 2026-12-0](facts/cam-distilled-dsh_memory_mem_20261204_003419_066ff5.md) - [CAM E1] L0 đã ký 2 quyết định Dự án C ngày 2026-12-04: S1 dung sai drawdown p95 maxDD <= 30%;
+- [[DSH] DECISION: Chủ quyết định không xử lý sự cố lộ khoá API](facts/cam-distilled-dsh_memory_mem_20261204_003656_9fa6e1.md) - [CAM E1] Chủ quyết định không xử lý sự cố lộ khoá API tối 04/12 (không thu hồi/không thay khoá
+- [[DSH] FACT: dsh ghi usage.totalTokens LUỸ KẾ từng bước trong](facts/cam-distilled-dsh_memory_mem_20261204_003927_442d54.md) - [CAM E1] dsh ghi usage.totalTokens LUỸ KẾ từng bước trong log headless (8601 → 8828 → ... → 77
+- [[DSH] FACT: Trạng thái nguồn dữ liệu giá cho Edge Triage (04](facts/cam-distilled-dsh_memory_mem_20261204_003930_b2b097.md) - [CAM E1] Trạng thái nguồn dữ liệu giá cho Edge Triage (04/12/2026): Dukascopy datafeed chặn từ
+- [[DSH] FACT: Codex CLI trên máy chạy tốt tính đến 04/12/2026:](facts/cam-distilled-dsh_memory_mem_20261204_003930_feb9b2.md) - [CAM E1] Codex CLI trên máy chạy tốt tính đến 04/12/2026: `codex exec --skip-git-repo-check ".
+- [[DSH] FACT: Terminal MT5 Exness tại D:\MetaTrader 5 EXNESS (](facts/cam-distilled-dsh_memory_mem_20261204_004633_78b9dd.md) - [CAM E1] Terminal MT5 Exness tại D:\MetaTrader 5 EXNESS (portable, build 6230) ngày 2026-12-04
+- [[DSH] DECISION: Dự án C: không dùng lại credential/tài khoản](facts/cam-distilled-dsh_memory_mem_20261204_004637_85f7f3.md) - [CAM E1] Dự án C: không dùng lại credential/tài khoản của Dự án A và không dùng chung terminal
+- [[DSH] FACT: Dự án C: AMENDMENT A1 do L0 ký 2026-12-04 đặt lạ](facts/cam-distilled-dsh_memory_mem_20261204_004637_add159.md) - [CAM E1] Dự án C: AMENDMENT A1 do L0 ký 2026-12-04 đặt lại mục tiêu — N 50-60 lệnh/ngày, k_net
+- [[DSH] DECISION: Quyết định 2026-12-02: L0 mua API Claude qua](facts/cam-distilled-dsh_memory_mem_20261202_202906_b362ca.md) - [CAM E1] Quyết định 2026-12-02: L0 mua API Claude qua gateway APIKEY.FAN (trả theo dùng) làm g
+- [[DSH] FACT: Trên máy DESKTOP-GRL3P0P của Admin, cửa sổ Power](facts/cam-distilled-dsh_memory_mem_20261202_221119_95fb18.md) - [CAM E1] Trên máy DESKTOP-GRL3P0P của Admin, cửa sổ PowerShell đen nhấp nháy ~0,2-0,9 giây mỗi
+- [[DSH] PREFERENCE: Người dùng yêu cầu giới hạn chi phí và thờ](facts/cam-distilled-dsh_memory_mem_20261202_224443_88d114.md) - [CAM E1] Người dùng yêu cầu giới hạn chi phí và thời gian mỗi phiên: không mở rộng sang kiểm t
+- [[DSH] FACT: Lõi siêu nhận thức v3.5 (Dual-Brain + Nano-Vacci](facts/cam-distilled-dsh_memory_mem_20261203_000536_3fe7e4.md) - [CAM E1] Lõi siêu nhận thức v3.5 (Dual-Brain + Nano-Vaccine 11 kháng thể) đã triển khai và kiể
+- [[DSH] DECISION: Ranh giới "mã nguồn hạt nhân" của DeepSeek: ](facts/cam-distilled-dsh_memory_mem_20261203_000536_f5e859.md) - [CAM E1] Ranh giới "mã nguồn hạt nhân" của DeepSeek: Lõi siêu nhận thức là kernel tính toán Py
+- [[DSH] PREFERENCE: Từ 2026-12-03, L0 chỉ dùng hai thành viên ](facts/cam-distilled-dsh_memory_mem_20261203_001048_6d856b.md) - [CAM E1] Từ 2026-12-03, L0 chỉ dùng hai thành viên trong định tuyến/giao việc: claude và deeps
+- [[DSH] FACT: Đã gỡ codex khỏi mọi registry dispatch: ruulee_r](facts/cam-distilled-dsh_memory_mem_20261203_001231_05f1a1.md) - [CAM E1] Đã gỡ codex khỏi mọi registry dispatch: ruulee_route team.json chỉ còn deepseek+claud
+- [[DSH] FACT: Bản nén tổng hợp hệ thống nằm tại D:\AI AGENT\LI](facts/cam-distilled-dsh_memory_mem_20261127_153539_9981e7.md) - [CAM E1] Bản nén tổng hợp hệ thống nằm tại D:\AI AGENT\LIEN MINH AI.zip (1.749 mục, ~22,3 MB,
+
+## Liên Kết Gãy Đã Cô Lập (1 mục)
+- [Tri thức Claude Desktop nạp vào não (dự án CAM)](facts/claude-desktop-tri-thuc-du-an-cam.md) - Đọc hội thoại thật Claude Desktop 25-26/11/2026, ingest thành source + wiki: nối Claude/DeepSeek, lõi phân tầng tiết kiệm 28-73% token, đội săn lỗi, CAM v3.3.0 (2026-11-26).
